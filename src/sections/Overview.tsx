@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { CalendarDays, Repeat2, UserRoundCheck, UsersRound } from 'lucide-react'
+import { CalendarDays, Repeat2, UserRound, UserRoundCheck, UsersRound } from 'lucide-react'
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import { BarList, Insight, MetricCard, Panel, SegmentControl, TextLinkButton } from '@/components/DashboardUI'
 import { ChartTooltip } from '@/components/ChartTooltip'
@@ -25,12 +25,13 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
 
   const shareData = [
     { name: 'Вышка на одной волне', value: data.meta.waveCleanRegistrations, fill: colors.green },
-    { name: '15 событий основной таблицы', value: data.meta.mainRegistrations, fill: colors.blue },
+    { name: '15 событий основной таблицы', value: data.meta.mainParticipants, fill: colors.blue },
   ]
+  const peopleTotal = data.meta.waveCleanRegistrations + data.meta.mainParticipants
 
   return (
     <div className="page-stack">
-      <div className="metric-grid">
+      <div className="metric-grid metric-grid-five">
         <MetricCard
           label="Регистрации после очистки"
           value={formatNumber(data.meta.cleanTotalRegistrations)}
@@ -38,9 +39,15 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
           icon={UserRoundCheck}
         />
         <MetricCard
+          label="Люди в основной таблице"
+          value={formatNumber(data.meta.mainParticipants)}
+          detail="Хотя бы одна регистрация на 15 событий"
+          icon={UserRound}
+        />
+        <MetricCard
           label="Уникальные участники"
           value={formatNumber(data.meta.combinedUniquePeople)}
-          detail="Оценка объединения по e-mail и ФИО"
+          detail="Объединение источников по нормализованному ФИО"
           icon={UsersRound}
           accent="navy"
         />
@@ -54,7 +61,7 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
         <MetricCard
           label="Повторно активные"
           value={formatPercent(data.activity.repeatShare)}
-          detail={`${data.activity.repeatPeople} человека · ${formatPercent(data.activity.repeatRegistrationShare)} регистраций основной таблицы`}
+          detail={`${data.activity.repeatPeople} человека · ещё ${data.activity.waveAddedRepeatPeople} за счёт сопоставления с «Волной»`}
           icon={Repeat2}
           accent="orange"
         />
@@ -81,7 +88,7 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
           <TextLinkButton onClick={() => onNavigate('events')}>Все мероприятия и роли</TextLinkButton>
         </Panel>
 
-        <Panel title="Структура охвата" subtitle="Две части общего портфеля" className="share-panel">
+        <Panel title="Структура охвата" subtitle="Люди после очистки · без вычета пересечений" className="share-panel">
           <div className="donut-wrap">
             <ResponsiveContainer width="100%" height={230}>
               <PieChart>
@@ -102,7 +109,7 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
               </PieChart>
             </ResponsiveContainer>
             <div className="donut-center">
-              <strong>{formatPercent(data.meta.waveCleanRegistrations / data.meta.cleanTotalRegistrations)}</strong>
+              <strong>{formatPercent(data.meta.waveCleanRegistrations / peopleTotal)}</strong>
               <span>на «Волну»</span>
             </div>
           </div>
@@ -117,30 +124,6 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
           </div>
           <p className="panel-footnote">«Волна» — отдельная точка массового охвата, а не типичное событие основной таблицы.</p>
         </Panel>
-      </div>
-
-      <div className="decision-strip">
-        <div className="decision-heading">
-          <span>Что делать дальше</span>
-          <h2>Три сигнала для спортивной дирекции</h2>
-        </div>
-        <div className="decision-items">
-          <button type="button" onClick={() => onNavigate('retention')}>
-            <strong>{data.activity.runningCommunity.participants}</strong>
-            <span>участников бегового ядра</span>
-            <p>Объединить три марафона в постоянное сообщество.</p>
-          </button>
-          <button type="button" onClick={() => onNavigate('wave')}>
-            <strong>{formatPercent(data.wave.personalInvitations / data.meta.waveCleanRegistrations)}</strong>
-            <span>пришли по личным приглашениям</span>
-            <p>Масштабировать амбассадоров и измерять их ссылки.</p>
-          </button>
-          <button type="button" onClick={() => onNavigate('quality')}>
-            <strong>{formatPercent(data.quality.missingEmailShare)}</strong>
-            <span>строк без корпоративной почты</span>
-            <p>Сделать e-mail и роль обязательными при регистрации.</p>
-          </button>
-        </div>
       </div>
 
       <Insight label="Важно" tone="neutral">

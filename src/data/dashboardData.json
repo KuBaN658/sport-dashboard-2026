@@ -10,7 +10,7 @@
     "removedWaveDuplicates": 28,
     "rawTotalRegistrations": 1623,
     "cleanTotalRegistrations": 1595,
-    "combinedUniquePeople": 1377,
+    "combinedUniquePeople": 1360,
     "events": 16
   },
   "events": [
@@ -272,26 +272,28 @@
         "participants": 321,
         "registrations": 374,
         "averageEvents": 1.17,
-        "repeatShare": 0.09968847352024922
+        "repeatShare": 0.14641744548286603
       },
       {
         "role": "Сотрудник",
         "participants": 120,
         "registrations": 195,
         "averageEvents": 1.62,
-        "repeatShare": 0.225
+        "repeatShare": 0.39166666666666666
       },
       {
         "role": "Неизвестно",
         "participants": 153,
         "registrations": 203,
         "averageEvents": 1.33,
-        "repeatShare": 0.21568627450980393
+        "repeatShare": 0.2549019607843137
       }
     ],
-    "repeatPeople": 92,
-    "repeatShare": 0.15488215488215487,
-    "repeatRegistrationShare": 0.34974093264248707,
+    "repeatPeople": 133,
+    "mainRepeatPeople": 92,
+    "waveAddedRepeatPeople": 41,
+    "repeatShare": 0.2239057239057239,
+    "repeatRegistrationShare": 0.4028497409326425,
     "topPairs": [
       {
         "first": "Казанский марафон",
@@ -613,8 +615,8 @@
       ]
     },
     "overlap": {
-      "matched": 40,
-      "notMatched": 783
+      "matched": 57,
+      "notMatched": 766
     }
   },
   "quality": {

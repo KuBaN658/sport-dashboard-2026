@@ -168,7 +168,7 @@ export function Wave() {
       </details>
 
       <div className="two-column-grid family-grid">
-        <Panel title="Семейный формат" subtitle="Упоминания возрастных категорий, а не количество детей">
+        <Panel title="Семейный формат">
           <div className="family-summary">
             <div><strong>202</strong><span>указали возрастную категорию</span></div>
             <div><strong>621</strong><span>не указали возраст детей</span></div>
@@ -177,21 +177,21 @@ export function Wave() {
           <p className="panel-footnote">Категории могут встречаться в одном ответе, поэтому сумма упоминаний больше 202.</p>
         </Panel>
 
-        <Panel title="Пересечение с другими событиями" subtitle="Сопоставление по паре e-mail + ФИО">
+        <Panel title="Пересечение с другими событиями" subtitle="Сопоставление только по нормализованному ФИО, без e-mail">
           <div className="overlap-number">
-            <strong>95,1%</strong>
-            <span>участников «Волны» не сопоставились с основной таблицей</span>
+            <strong>{formatPercent(data.wave.overlap.matched / totalOverlap)}</strong>
+            <span>участников «Волны» сопоставились с основной таблицей</span>
           </div>
           <div className="composition-bar overlap-bar" aria-label="Пересечение аудитории Волны с основной таблицей">
             <span style={{ width: `${data.wave.overlap.matched / totalOverlap * 100}%`, backgroundColor: colors.orange }} />
             <span style={{ width: `${data.wave.overlap.notMatched / totalOverlap * 100}%`, backgroundColor: colors.blue }} />
           </div>
           <div className="overlap-legend">
-            <span><i style={{ backgroundColor: colors.orange }} />Есть совпадение: <strong>40</strong></span>
-            <span><i style={{ backgroundColor: colors.blue }} />Не найдено: <strong>783</strong></span>
+            <span><i style={{ backgroundColor: colors.orange }} />Есть совпадение: <strong>{data.wave.overlap.matched}</strong></span>
+            <span><i style={{ backgroundColor: colors.blue }} />Не найдено: <strong>{data.wave.overlap.notMatched}</strong></span>
           </div>
           <Insight label="Не путать с новой аудиторией" tone="neutral">
-            Отсутствие совпадения не доказывает, что человек новый: в основной таблице есть пропуски почты и возможны разные записи ФИО.
+            Отсутствие совпадения не доказывает, что человек новый: возможны ошибки и разные записи ФИО. Совпадения по ФИО также могут включать полных тёзок.
           </Insight>
         </Panel>
       </div>

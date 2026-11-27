@@ -472,6 +472,10 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.metric-grid-five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 .metric-card {
   position: relative;
   min-width: 0;

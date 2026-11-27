@@ -1,0 +1,724 @@
+{
+  "meta": {
+    "year": 2026,
+    "sourceDate": "17.11.2026",
+    "mainRows": 597,
+    "mainParticipants": 594,
+    "mainRegistrations": 772,
+    "waveRawRegistrations": 851,
+    "waveCleanRegistrations": 823,
+    "removedWaveDuplicates": 28,
+    "rawTotalRegistrations": 1623,
+    "cleanTotalRegistrations": 1595,
+    "combinedUniquePeople": 1377,
+    "events": 16
+  },
+  "events": [
+    {
+      "event": "Встреча с оч Великая",
+      "registrations": 70,
+      "source": "Основная таблица",
+      "share": 0.0438871473354232
+    },
+    {
+      "event": "Встреча с титаном",
+      "registrations": 11,
+      "source": "Основная таблица",
+      "share": 0.006896551724137931
+    },
+    {
+      "event": "Закрытие горнолыжного сезона",
+      "registrations": 82,
+      "source": "Основная таблица",
+      "share": 0.05141065830721003
+    },
+    {
+      "event": "Марстер-класс плаванье",
+      "registrations": 23,
+      "source": "Основная таблица",
+      "share": 0.014420062695924765
+    },
+    {
+      "event": "Мастер-класс танцы",
+      "registrations": 13,
+      "source": "Основная таблица",
+      "share": 0.008150470219435737
+    },
+    {
+      "event": "Музей спорта март",
+      "registrations": 70,
+      "source": "Основная таблица",
+      "share": 0.0438871473354232
+    },
+    {
+      "event": "Музей спорта Сильнов",
+      "registrations": 22,
+      "source": "Основная таблица",
+      "share": 0.013793103448275862
+    },
+    {
+      "event": "Настольный теннис",
+      "registrations": 154,
+      "source": "Основная таблица",
+      "share": 0.09655172413793103
+    },
+    {
+      "event": "Пробежка, заплыв",
+      "registrations": 42,
+      "source": "Основная таблица",
+      "share": 0.026332288401253918
+    },
+    {
+      "event": "Рекорд России гребля-индор 50 км",
+      "registrations": 41,
+      "source": "Основная таблица",
+      "share": 0.025705329153605017
+    },
+    {
+      "event": "Спортивный понедельник март",
+      "registrations": 22,
+      "source": "Основная таблица",
+      "share": 0.013793103448275862
+    },
+    {
+      "event": "Казанский марафон",
+      "registrations": 51,
+      "source": "Основная таблица",
+      "share": 0.03197492163009404
+    },
+    {
+      "event": "Белые ночи",
+      "registrations": 42,
+      "source": "Основная таблица",
+      "share": 0.026332288401253918
+    },
+    {
+      "event": "Московский марафон",
+      "registrations": 66,
+      "source": "Основная таблица",
+      "share": 0.041379310344827586
+    },
+    {
+      "event": "Плавательный фестиваль",
+      "registrations": 63,
+      "source": "Основная таблица",
+      "share": 0.03949843260188088
+    },
+    {
+      "event": "Вышка на одной волне",
+      "registrations": 823,
+      "source": "Отдельная форма",
+      "share": 0.515987460815047
+    }
+  ],
+  "rolesByEvent": [
+    {
+      "event": "Встреча с оч Великая",
+      "total": 70,
+      "studentsAlumni": 43,
+      "staff": 17,
+      "unknown": 10
+    },
+    {
+      "event": "Встреча с титаном",
+      "total": 11,
+      "studentsAlumni": 4,
+      "staff": 3,
+      "unknown": 4
+    },
+    {
+      "event": "Закрытие горнолыжного сезона",
+      "total": 82,
+      "studentsAlumni": 52,
+      "staff": 29,
+      "unknown": 1
+    },
+    {
+      "event": "Марстер-класс плаванье",
+      "total": 23,
+      "studentsAlumni": 5,
+      "staff": 10,
+      "unknown": 8
+    },
+    {
+      "event": "Мастер-класс танцы",
+      "total": 13,
+      "studentsAlumni": 1,
+      "staff": 11,
+      "unknown": 1
+    },
+    {
+      "event": "Музей спорта март",
+      "total": 70,
+      "studentsAlumni": 53,
+      "staff": 12,
+      "unknown": 5
+    },
+    {
+      "event": "Музей спорта Сильнов",
+      "total": 22,
+      "studentsAlumni": 17,
+      "staff": 5,
+      "unknown": 0
+    },
+    {
+      "event": "Настольный теннис",
+      "total": 154,
+      "studentsAlumni": 138,
+      "staff": 8,
+      "unknown": 8
+    },
+    {
+      "event": "Пробежка, заплыв",
+      "total": 42,
+      "studentsAlumni": 15,
+      "staff": 20,
+      "unknown": 7
+    },
+    {
+      "event": "Рекорд России гребля-индор 50 км",
+      "total": 41,
+      "studentsAlumni": 19,
+      "staff": 20,
+      "unknown": 2
+    },
+    {
+      "event": "Спортивный понедельник март",
+      "total": 22,
+      "studentsAlumni": 5,
+      "staff": 15,
+      "unknown": 2
+    },
+    {
+      "event": "Казанский марафон",
+      "total": 51,
+      "studentsAlumni": 7,
+      "staff": 13,
+      "unknown": 31
+    },
+    {
+      "event": "Белые ночи",
+      "total": 42,
+      "studentsAlumni": 4,
+      "staff": 13,
+      "unknown": 25
+    },
+    {
+      "event": "Московский марафон",
+      "total": 66,
+      "studentsAlumni": 7,
+      "staff": 10,
+      "unknown": 49
+    },
+    {
+      "event": "Плавательный фестиваль",
+      "total": 63,
+      "studentsAlumni": 4,
+      "staff": 9,
+      "unknown": 50
+    }
+  ],
+  "activity": {
+    "distribution": [
+      {
+        "events": 1,
+        "people": 502,
+        "share": 0.8451178451178452
+      },
+      {
+        "events": 2,
+        "people": 48,
+        "share": 0.08080808080808081
+      },
+      {
+        "events": 3,
+        "people": 25,
+        "share": 0.04208754208754209
+      },
+      {
+        "events": 4,
+        "people": 9,
+        "share": 0.015151515151515152
+      },
+      {
+        "events": 5,
+        "people": 4,
+        "share": 0.006734006734006734
+      },
+      {
+        "events": 6,
+        "people": 3,
+        "share": 0.005050505050505051
+      },
+      {
+        "events": 7,
+        "people": 1,
+        "share": 0.0016835016835016834
+      },
+      {
+        "events": 8,
+        "people": 1,
+        "share": 0.0016835016835016834
+      },
+      {
+        "events": 10,
+        "people": 1,
+        "share": 0.0016835016835016834
+      }
+    ],
+    "byRole": [
+      {
+        "role": "Студент или выпускник",
+        "participants": 321,
+        "registrations": 374,
+        "averageEvents": 1.17,
+        "repeatShare": 0.09968847352024922
+      },
+      {
+        "role": "Сотрудник",
+        "participants": 120,
+        "registrations": 195,
+        "averageEvents": 1.62,
+        "repeatShare": 0.225
+      },
+      {
+        "role": "Неизвестно",
+        "participants": 153,
+        "registrations": 203,
+        "averageEvents": 1.33,
+        "repeatShare": 0.21568627450980393
+      }
+    ],
+    "repeatPeople": 92,
+    "repeatShare": 0.15488215488215487,
+    "repeatRegistrationShare": 0.34974093264248707,
+    "topPairs": [
+      {
+        "first": "Казанский марафон",
+        "second": "Московский марафон",
+        "shared": 35
+      },
+      {
+        "first": "Казанский марафон",
+        "second": "Белые ночи",
+        "shared": 32
+      },
+      {
+        "first": "Белые ночи",
+        "second": "Московский марафон",
+        "shared": 30
+      },
+      {
+        "first": "Пробежка, заплыв",
+        "second": "Московский марафон",
+        "shared": 9
+      },
+      {
+        "first": "Пробежка, заплыв",
+        "second": "Белые ночи",
+        "shared": 9
+      },
+      {
+        "first": "Казанский марафон",
+        "second": "Плавательный фестиваль",
+        "shared": 8
+      },
+      {
+        "first": "Пробежка, заплыв",
+        "second": "Казанский марафон",
+        "shared": 7
+      },
+      {
+        "first": "Московский марафон",
+        "second": "Плавательный фестиваль",
+        "shared": 6
+      },
+      {
+        "first": "Музей спорта Сильнов",
+        "second": "Казанский марафон",
+        "shared": 6
+      },
+      {
+        "first": "Музей спорта март",
+        "second": "Казанский марафон",
+        "shared": 6
+      }
+    ],
+    "runningCommunity": {
+      "participants": 87,
+      "repeat": 47,
+      "allThree": 25
+    }
+  },
+  "wave": {
+    "statuses": [
+      {
+        "status": "Студент",
+        "participants": 256,
+        "share": 0.3110571081409477
+      },
+      {
+        "status": "Выпускник",
+        "participants": 126,
+        "share": 0.15309842041312272
+      },
+      {
+        "status": "Сотрудник",
+        "participants": 215,
+        "share": 0.26123936816524906
+      },
+      {
+        "status": "Внешний гость",
+        "participants": 226,
+        "share": 0.27460510328068044
+      }
+    ],
+    "channels": [
+      {
+        "channel": "Меня позвал сотрудник НИУ ВШЭ",
+        "participants": 159,
+        "share": 0.19319562575941676
+      },
+      {
+        "channel": "Рассылка по корпоративной почте",
+        "participants": 143,
+        "share": 0.17375455650060753
+      },
+      {
+        "channel": "Меня позвал студент НИУ ВШЭ",
+        "participants": 129,
+        "share": 0.15674362089914945
+      },
+      {
+        "channel": "Телеграм-канал «Вышка для своих»",
+        "participants": 99,
+        "share": 0.12029161603888214
+      },
+      {
+        "channel": "Меня позвал выпускник НИУ ВШЭ",
+        "participants": 61,
+        "share": 0.07411907654921021
+      },
+      {
+        "channel": "Сторис HSE App X",
+        "participants": 53,
+        "share": 0.06439854191980558
+      },
+      {
+        "channel": "Соцсети ВШЭ",
+        "participants": 38,
+        "share": 0.046172539489671933
+      },
+      {
+        "channel": "Соцсети сообщества выпускников ВШЭ Alumni",
+        "participants": 33,
+        "share": 0.040097205346294046
+      },
+      {
+        "channel": "Телеграм канал «Спортивная Вышка»",
+        "participants": 26,
+        "share": 0.031591737545565005
+      },
+      {
+        "channel": "Канал «Афиша Вышки»",
+        "participants": 14,
+        "share": 0.01701093560145808
+      },
+      {
+        "channel": "Другие ответы",
+        "participants": 68,
+        "share": 0.08262454434993925
+      }
+    ],
+    "channelAudience": [
+      {
+        "channel": "Меня позвал сотрудник НИУ ВШЭ",
+        "total": 159,
+        "student": 18,
+        "alumni": 8,
+        "staff": 47,
+        "external": 86
+      },
+      {
+        "channel": "Меня позвал студент НИУ ВШЭ",
+        "total": 129,
+        "student": 62,
+        "alumni": 5,
+        "staff": 0,
+        "external": 62
+      },
+      {
+        "channel": "Меня позвал выпускник НИУ ВШЭ",
+        "total": 61,
+        "student": 2,
+        "alumni": 22,
+        "staff": 0,
+        "external": 37
+      },
+      {
+        "channel": "Рассылка по корпоративной почте",
+        "total": 143,
+        "student": 32,
+        "alumni": 6,
+        "staff": 96,
+        "external": 9
+      },
+      {
+        "channel": "Сторис HSE App X",
+        "total": 53,
+        "student": 50,
+        "alumni": 1,
+        "staff": 2,
+        "external": 0
+      },
+      {
+        "channel": "Телеграм-канал «Вышка для своих»",
+        "total": 99,
+        "student": 25,
+        "alumni": 38,
+        "staff": 26,
+        "external": 10
+      },
+      {
+        "channel": "Соцсети сообщества выпускников ВШЭ Alumni",
+        "total": 33,
+        "student": 11,
+        "alumni": 19,
+        "staff": 3,
+        "external": 0
+      }
+    ],
+    "personalInvitations": 349,
+    "daily": [
+      {
+        "date": "2026-05-21",
+        "submissions": 1
+      },
+      {
+        "date": "2026-05-22",
+        "submissions": 57
+      },
+      {
+        "date": "2026-05-23",
+        "submissions": 34
+      },
+      {
+        "date": "2026-05-24",
+        "submissions": 11
+      },
+      {
+        "date": "2026-05-25",
+        "submissions": 29
+      },
+      {
+        "date": "2026-05-26",
+        "submissions": 11
+      },
+      {
+        "date": "2026-05-27",
+        "submissions": 12
+      },
+      {
+        "date": "2026-05-28",
+        "submissions": 7
+      },
+      {
+        "date": "2026-05-29",
+        "submissions": 14
+      },
+      {
+        "date": "2026-05-30",
+        "submissions": 11
+      },
+      {
+        "date": "2026-05-31",
+        "submissions": 3
+      },
+      {
+        "date": "2026-06-01",
+        "submissions": 16
+      },
+      {
+        "date": "2026-06-02",
+        "submissions": 8
+      },
+      {
+        "date": "2026-06-03",
+        "submissions": 12
+      },
+      {
+        "date": "2026-06-04",
+        "submissions": 99
+      },
+      {
+        "date": "2026-06-05",
+        "submissions": 111
+      },
+      {
+        "date": "2026-06-06",
+        "submissions": 36
+      },
+      {
+        "date": "2026-06-07",
+        "submissions": 9
+      },
+      {
+        "date": "2026-06-08",
+        "submissions": 65
+      },
+      {
+        "date": "2026-06-09",
+        "submissions": 49
+      },
+      {
+        "date": "2026-06-10",
+        "submissions": 65
+      },
+      {
+        "date": "2026-06-11",
+        "submissions": 74
+      },
+      {
+        "date": "2026-06-12",
+        "submissions": 49
+      },
+      {
+        "date": "2026-06-13",
+        "submissions": 60
+      },
+      {
+        "date": "2026-06-14",
+        "submissions": 8
+      }
+    ],
+    "peakTwoDays": 210,
+    "peakDate": "2026-06-05",
+    "peakSubmissions": 111,
+    "family": {
+      "indicated": 202,
+      "notIndicated": 621,
+      "ageMentions": [
+        {
+          "group": "Младше 6 лет",
+          "mentions": 33
+        },
+        {
+          "group": "6 - 12 лет",
+          "mentions": 70
+        },
+        {
+          "group": "Старше 12 лет",
+          "mentions": 125
+        }
+      ]
+    },
+    "overlap": {
+      "matched": 40,
+      "notMatched": 783
+    }
+  },
+  "quality": {
+    "missingEmail": 116,
+    "missingEmailShare": 0.19430485762144054,
+    "missingDepartment": 342,
+    "missingDepartmentShare": 0.5728643216080402,
+    "unknownRoles": 156,
+    "unknownRolesShare": 0.2613065326633166,
+    "emptyRows": 3,
+    "uniqueWaveEmails": 784,
+    "sharedEmailGroups": 29,
+    "departmentVariants": 110,
+    "missingEmailByEvent": [
+      {
+        "event": "Плавательный фестиваль",
+        "missing": 50,
+        "total": 63,
+        "share": 0.7936507936507936
+      },
+      {
+        "event": "Московский марафон",
+        "missing": 48,
+        "total": 66,
+        "share": 0.7272727272727273
+      },
+      {
+        "event": "Казанский марафон",
+        "missing": 31,
+        "total": 51,
+        "share": 0.6078431372549019
+      },
+      {
+        "event": "Белые ночи",
+        "missing": 24,
+        "total": 42,
+        "share": 0.5714285714285714
+      },
+      {
+        "event": "Встреча с титаном",
+        "missing": 4,
+        "total": 11,
+        "share": 0.36363636363636365
+      },
+      {
+        "event": "Встреча с оч Великая",
+        "missing": 0,
+        "total": 70,
+        "share": 0.0
+      },
+      {
+        "event": "Закрытие горнолыжного сезона",
+        "missing": 0,
+        "total": 82,
+        "share": 0.0
+      },
+      {
+        "event": "Марстер-класс плаванье",
+        "missing": 0,
+        "total": 23,
+        "share": 0.0
+      },
+      {
+        "event": "Мастер-класс танцы",
+        "missing": 0,
+        "total": 13,
+        "share": 0.0
+      },
+      {
+        "event": "Музей спорта март",
+        "missing": 0,
+        "total": 70,
+        "share": 0.0
+      },
+      {
+        "event": "Музей спорта Сильнов",
+        "missing": 0,
+        "total": 22,
+        "share": 0.0
+      },
+      {
+        "event": "Настольный теннис",
+        "missing": 0,
+        "total": 154,
+        "share": 0.0
+      },
+      {
+        "event": "Пробежка, заплыв",
+        "missing": 0,
+        "total": 42,
+        "share": 0.0
+      },
+      {
+        "event": "Рекорд России гребля-индор 50 км",
+        "missing": 0,
+        "total": 41,
+        "share": 0.0
+      },
+      {
+        "event": "Спортивный понедельник март",
+        "missing": 0,
+        "total": 22,
+        "share": 0.0
+      }
+    ]
+  }
+}

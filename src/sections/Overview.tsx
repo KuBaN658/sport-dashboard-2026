@@ -19,23 +19,22 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
         label: eventLabel(event.event),
         value: event.registrations,
         detail: formatPercent(event.share),
-        color: event.source === 'Отдельная форма' ? colors.green : colors.blue,
+        color: event.source === 'Таблица посещаемости' ? colors.green : colors.blue,
       }))
   }, [scope])
 
   const shareData = [
-    { name: 'Вышка на одной волне', value: data.meta.waveCleanRegistrations, fill: colors.green },
-    { name: '15 событий основной таблицы', value: data.meta.mainParticipants, fill: colors.blue },
+    { name: 'Вышка на одной волне', value: data.meta.waveRegistrations, fill: colors.green },
+    { name: '15 событий основной таблицы', value: data.meta.mainRegistrations, fill: colors.blue },
   ]
-  const peopleTotal = data.meta.waveCleanRegistrations + data.meta.mainParticipants
 
   return (
     <div className="page-stack">
       <div className="metric-grid metric-grid-five">
         <MetricCard
-          label="Регистрации после очистки"
-          value={formatNumber(data.meta.cleanTotalRegistrations)}
-          detail={`${formatNumber(data.meta.rawTotalRegistrations)} исходных · удалено ${data.meta.removedWaveDuplicates} повторов`}
+          label="Всего регистраций"
+          value={formatNumber(data.meta.totalRegistrations)}
+          detail={`${formatNumber(data.meta.mainRegistrations)} в основной таблице · ${formatNumber(data.meta.waveRegistrations)} на «Волну»`}
           icon={UserRoundCheck}
         />
         <MetricCard
@@ -47,21 +46,21 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
         <MetricCard
           label="Уникальные участники"
           value={formatNumber(data.meta.combinedUniquePeople)}
-          detail="Объединение источников по нормализованному ФИО"
+          detail="Оценка объединения источников по нормализованному ФИО"
           icon={UsersRound}
           accent="navy"
         />
         <MetricCard
           label="Мероприятия"
           value={String(data.meta.events)}
-          detail="15 событий + отдельная форма «Волны»"
+          detail="15 событий + актуальная таблица «Волны»"
           icon={CalendarDays}
           accent="green"
         />
         <MetricCard
           label="Повторно активные"
           value={formatPercent(data.activity.repeatShare)}
-          detail={`${data.activity.repeatPeople} человека · ещё ${data.activity.waveAddedRepeatPeople} за счёт сопоставления с «Волной»`}
+          detail={`${data.activity.repeatPeople} человек · ещё ${data.activity.waveAddedRepeatPeople} за счёт сопоставления с «Волной»`}
           icon={Repeat2}
           accent="orange"
         />
@@ -70,7 +69,7 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
       <div className="overview-grid">
         <Panel
           title="Охват мероприятий"
-          subtitle="Регистрации после очистки · топ-8"
+          subtitle="Регистрации · топ-8"
           className="overview-ranking"
           action={
             <SegmentControl
@@ -88,7 +87,7 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
           <TextLinkButton onClick={() => onNavigate('events')}>Все мероприятия и роли</TextLinkButton>
         </Panel>
 
-        <Panel title="Структура охвата" subtitle="Люди после очистки · без вычета пересечений" className="share-panel">
+        <Panel title="Структура регистраций" subtitle="Два актуальных источника · без вычета повторных ФИО" className="share-panel">
           <div className="donut-wrap">
             <ResponsiveContainer width="100%" height={230}>
               <PieChart>
@@ -109,7 +108,7 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
               </PieChart>
             </ResponsiveContainer>
             <div className="donut-center">
-              <strong>{formatPercent(data.meta.waveCleanRegistrations / peopleTotal)}</strong>
+              <strong>{formatPercent(data.meta.waveRegistrations / data.meta.totalRegistrations)}</strong>
               <span>на «Волну»</span>
             </div>
           </div>
@@ -122,12 +121,12 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
               </div>
             ))}
           </div>
-          <p className="panel-footnote">«Волна» — отдельная точка массового охвата, а не типичное событие основной таблицы.</p>
+          <p className="panel-footnote">«Волна» — отдельная точка массового охвата; для неё также известна фактическая явка.</p>
         </Panel>
       </div>
 
       <Insight label="Важно" tone="neutral">
-        Анализ описывает <strong>регистрации, а не фактическое посещение</strong>. Для оценки эффективности событий нужны дата, вместимость, бюджет и отметка явки.
+        Для 15 событий основной таблицы доступны только <strong>регистрации</strong>. На «Волну» пришли <strong>{data.wave.attendance.attended} из {data.meta.waveRegistrations} ({formatPercent(data.wave.attendance.attendanceRate)})</strong>; остальные зарегистрировались, но не пришли.
       </Insight>
     </div>
   )

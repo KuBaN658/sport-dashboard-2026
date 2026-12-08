@@ -17,15 +17,15 @@ import { Events } from '@/sections/Events'
 import { Retention } from '@/sections/Retention'
 import { Wave } from '@/sections/Wave'
 import { Quality } from '@/sections/Quality'
-import { data, eventLabel, formatNumber } from '@/lib/dashboard'
+import { data, eventLabel, formatNumber, formatPercent } from '@/lib/dashboard'
 import type { SectionId } from '@/lib/dashboard'
 
 const sections = [
   { id: 'overview' as SectionId, label: 'Обзор', icon: LayoutDashboard, title: 'Спортивные мероприятия — 2026', subtitle: 'Охват, аудитория и ключевые возможности для спортивной дирекции' },
   { id: 'events' as SectionId, label: 'Мероприятия', icon: CalendarDays, title: 'Мероприятия и аудитория', subtitle: 'Сравнение охвата и состава участников по 16 событиям' },
   { id: 'retention' as SectionId, label: 'Удержание', icon: Repeat2, title: 'Повторная активность', subtitle: 'Кто возвращается и какие события образуют устойчивые связи' },
-  { id: 'wave' as SectionId, label: 'Волна', icon: Waves, title: 'Вышка на одной волне', subtitle: 'Каналы привлечения, динамика кампании и семейный формат' },
-  { id: 'quality' as SectionId, label: 'Данные', icon: Database, title: 'Качество данных', subtitle: 'Ограничения анализа исходных таблиц' },
+  { id: 'wave' as SectionId, label: 'Волна', icon: Waves, title: 'Вышка на одной волне', subtitle: 'Фактическая явка, конверсия по статусам и семейный формат' },
+  { id: 'quality' as SectionId, label: 'Данные', icon: Database, title: 'Качество данных', subtitle: 'Ограничения анализа актуальных исходных таблиц' },
 ]
 
 function getInitialSection(): SectionId {
@@ -61,14 +61,18 @@ export default function App() {
   const exportCsv = () => {
     const escape = (value: string | number) => `"${String(value).replaceAll('"', '""')}"`
     const rows = [
-      ['Мероприятие', 'Источник', 'Регистрации после очистки', 'Доля всех регистраций', 'Студент или выпускник', 'Сотрудник', 'Роль неизвестна'],
+      ['Мероприятие', 'Источник', 'Регистрации', 'Доля всех регистраций', 'Пришли', 'Не пришли', 'Конверсия', 'Студент или выпускник', 'Сотрудник', 'Роль неизвестна'],
       ...data.events.map((event) => {
         const roles = data.rolesByEvent.find((row) => row.event === event.event)
+        const isWave = event.source === 'Таблица посещаемости'
         return [
           eventLabel(event.event),
           event.source,
           event.registrations,
           `${(event.share * 100).toFixed(1).replace('.', ',')}%`,
+          isWave ? data.wave.attendance.attended : '',
+          isWave ? data.wave.attendance.notAttended : '',
+          isWave ? formatPercent(data.wave.attendance.attendanceRate) : '',
           roles?.studentsAlumni ?? '',
           roles?.staff ?? '',
           roles?.unknown ?? '',
@@ -90,7 +94,7 @@ export default function App() {
   }
 
   const navigation = (mobile = false) => (
-    <nav className={mobile ? 'mobile-nav' : 'side-nav'} aria-label={mobile ? 'Разделы дашборда' : 'Основная навигация'}>
+    <nav className={mobile ? 'mobile-nav' : 'side-nav'} aria-label={mobile ? 'Мобильная навигация' : 'Основная навигация'}>
       {sections.map((section) => {
         const Icon = section.icon
         return (
@@ -127,7 +131,7 @@ export default function App() {
           <div className="source-stamp">
             <span>Источники</span>
             <strong>2 таблицы · 16 событий</strong>
-            <small>Основная таблица: 17.11.2026</small>
+            <small>«Волна»: актуальная таблица посещаемости</small>
           </div>
         </div>
       </aside>
@@ -137,7 +141,7 @@ export default function App() {
           <div className="mobile-brand"><Activity size={21} aria-hidden="true" /><strong>СПОРТ · 2026</strong></div>
           <div className="topbar-context"><span>Спортивная дирекция</span><strong>{current.label}</strong></div>
           <div className="topbar-actions">
-            <span className="registration-badge">Регистрации, не посещаемость</span>
+            <span className="registration-badge">Для «Волны» есть отметки явки</span>
             <button type="button" className="icon-button methodology-top" onClick={() => setMethodologyOpen(true)} aria-label="Открыть методику" title="Методика">
               <FileQuestion size={19} aria-hidden="true" />
             </button>
@@ -167,7 +171,7 @@ export default function App() {
 
           <footer className="dashboard-footer">
             <span>Отчёт спортивной дирекции · 2026</span>
-            <span>{formatNumber(data.meta.cleanTotalRegistrations)} регистраций после очистки · только агрегированные данные</span>
+            <span>{formatNumber(data.meta.totalRegistrations)} регистраций · только агрегированные данные</span>
           </footer>
         </main>
       </div>
@@ -186,23 +190,23 @@ export default function App() {
             <div className="methodology-content">
               <section>
                 <h3>Что мы измеряем</h3>
-                <p>Дашборд описывает регистрации, а не фактическое посещение. В основной таблице нет дат мероприятий и отметок явки, поэтому конверсия в участие и эффективность площадок не оцениваются.</p>
+                <p>Для 15 событий основной таблицы доступны только регистрации. Для «Волны» дополнительно известно фактическое посещение: пришли {data.wave.attendance.attended} из {data.meta.waveRegistrations} ({formatPercent(data.wave.attendance.attendanceRate)}). Конверсия остальных событий не оценивается.</p>
               </section>
               <section>
-                <h3>Очистка регистраций</h3>
-                <p>Для «Волны» сохранён последний ответ на уникальную пару «нормализованный e-mail + нормализованное ФИО». Удалено 28 повторных отправок: 851 исходная отправка превратилась в 823 уникальных участника. В основной таблице каждая непустая отметка события считается одной регистрацией.</p>
+                <h3>Актуальный источник и явка</h3>
+                <p>Для «Волны» используется только таблица с отметками посетивших. Из {data.meta.waveSourceRows} строк удалены пустая строка и повторный заголовок. Отметки «участник» и «участник (вписан от руки на месте)» означают посещение; все остальные {data.wave.attendance.notAttended} записей относятся к зарегистрированным, но не пришедшим.</p>
               </section>
               <section>
                 <h3>Роли участников</h3>
-                <p>В основной таблице домен с hse и edu относится к категории «Студент или выпускник», домен с hse без edu — к сотрудникам. Внешняя или пропущенная почта попадает в «Неизвестно». На «Волне» используется статус, выбранный самим участником, поэтому способы классификации различаются.</p>
+                <p>В основной таблице домен с hse и edu относится к категории «Студент или выпускник», домен с hse без edu — к сотрудникам. На «Волне» используется указанный статус; «Гость» объединён с внешними гостями, а пропуски и значения «Авито»/«ВК» показаны как «Не указан».</p>
               </section>
               <section>
                 <h3>Уникальные люди и повторная активность</h3>
-                <p>Оценка {formatNumber(data.meta.combinedUniquePeople)} уникальных участников объединяет основную таблицу и «Волну» только по нормализованному ФИО, без e-mail; возможны ошибки из-за разных записей ФИО и полных тёзок. Повторно активными считаются {data.activity.repeatPeople} человека: {data.activity.mainRepeatPeople} с регистрациями минимум на два события основной таблицы и ещё {data.activity.waveAddedRepeatPeople}, найденные среди участников «Волны».</p>
+                <p>Повторяющиеся ФИО не удаляются из регистраций и явки. Оценка {formatNumber(data.meta.combinedUniquePeople)} уникальных участников объединяет источники по нормализованному ФИО и может содержать ошибки из-за разных записей и тёзок. Повторно активными считаются {data.activity.repeatPeople} человек: {data.activity.mainRepeatPeople} с 2+ событиями основной таблицы и ещё {data.activity.waveAddedRepeatPeople}, найденные среди регистраций «Волны».</p>
               </section>
               <section>
                 <h3>Семьи и пересечение аудиторий</h3>
-                <p>Пустое поле о детях не доказывает их отсутствие, а возрастные упоминания не равны числу детей. Для {data.wave.overlap.notMatched} участников «Волны» не найдено совпадение с основной таблицей по нормализованному ФИО, но это не гарантирует, что все они — новая аудитория.</p>
+                <p>Пустое поле о детях не доказывает их отсутствие, а возрастные упоминания не равны числу детей. Для {data.wave.overlap.notMatched} из {formatNumber(data.meta.waveUniquePeople)} уникальных ФИО «Волны» не найдено совпадение с основной таблицей, но это не гарантирует, что все они — новая аудитория.</p>
               </section>
             </div>
             <div className="dialog-footer">
@@ -214,7 +218,7 @@ export default function App() {
       </Dialog.Root>
 
       <div className={`export-toast ${exported ? 'visible' : ''}`} role="status" aria-live="polite">
-        <Check size={18} aria-hidden="true" /> CSV с мероприятиями и ролями выгружен
+        <Check size={18} aria-hidden="true" /> CSV с мероприятиями, ролями и явкой выгружен
       </div>
     </div>
   )

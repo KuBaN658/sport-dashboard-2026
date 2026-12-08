@@ -5,12 +5,11 @@
     "mainRows": 597,
     "mainParticipants": 594,
     "mainRegistrations": 772,
-    "waveRawRegistrations": 851,
-    "waveCleanRegistrations": 823,
-    "removedWaveDuplicates": 28,
-    "rawTotalRegistrations": 1623,
-    "cleanTotalRegistrations": 1595,
-    "combinedUniquePeople": 1360,
+    "waveSourceRows": 1287,
+    "waveRegistrations": 1285,
+    "waveUniquePeople": 1263,
+    "totalRegistrations": 2057,
+    "combinedUniquePeople": 1829,
     "events": 16
   },
   "events": [
@@ -18,97 +17,97 @@
       "event": "Встреча с оч Великая",
       "registrations": 70,
       "source": "Основная таблица",
-      "share": 0.0438871473354232
+      "share": 0.03403014098201264
     },
     {
       "event": "Встреча с титаном",
       "registrations": 11,
       "source": "Основная таблица",
-      "share": 0.006896551724137931
+      "share": 0.0053475935828877
     },
     {
       "event": "Закрытие горнолыжного сезона",
       "registrations": 82,
       "source": "Основная таблица",
-      "share": 0.05141065830721003
+      "share": 0.03986387943607195
     },
     {
       "event": "Марстер-класс плаванье",
       "registrations": 23,
       "source": "Основная таблица",
-      "share": 0.014420062695924765
+      "share": 0.01118133203694701
     },
     {
       "event": "Мастер-класс танцы",
       "registrations": 13,
       "source": "Основная таблица",
-      "share": 0.008150470219435737
+      "share": 0.006319883325230919
     },
     {
       "event": "Музей спорта март",
       "registrations": 70,
       "source": "Основная таблица",
-      "share": 0.0438871473354232
+      "share": 0.03403014098201264
     },
     {
       "event": "Музей спорта Сильнов",
       "registrations": 22,
       "source": "Основная таблица",
-      "share": 0.013793103448275862
+      "share": 0.0106951871657754
     },
     {
       "event": "Настольный теннис",
       "registrations": 154,
       "source": "Основная таблица",
-      "share": 0.09655172413793103
+      "share": 0.0748663101604278
     },
     {
       "event": "Пробежка, заплыв",
       "registrations": 42,
       "source": "Основная таблица",
-      "share": 0.026332288401253918
+      "share": 0.020418084589207585
     },
     {
       "event": "Рекорд России гребля-индор 50 км",
       "registrations": 41,
       "source": "Основная таблица",
-      "share": 0.025705329153605017
+      "share": 0.019931939718035974
     },
     {
       "event": "Спортивный понедельник март",
       "registrations": 22,
       "source": "Основная таблица",
-      "share": 0.013793103448275862
+      "share": 0.0106951871657754
     },
     {
       "event": "Казанский марафон",
       "registrations": 51,
       "source": "Основная таблица",
-      "share": 0.03197492163009404
+      "share": 0.024793388429752067
     },
     {
       "event": "Белые ночи",
       "registrations": 42,
       "source": "Основная таблица",
-      "share": 0.026332288401253918
+      "share": 0.020418084589207585
     },
     {
       "event": "Московский марафон",
       "registrations": 66,
       "source": "Основная таблица",
-      "share": 0.041379310344827586
+      "share": 0.03208556149732621
     },
     {
       "event": "Плавательный фестиваль",
       "registrations": 63,
       "source": "Основная таблица",
-      "share": 0.03949843260188088
+      "share": 0.030627126883811376
     },
     {
       "event": "Вышка на одной волне",
-      "registrations": 823,
-      "source": "Отдельная форма",
-      "share": 0.515987460815047
+      "registrations": 1285,
+      "source": "Таблица посещаемости",
+      "share": 0.6246961594555177
     }
   ],
   "rolesByEvent": [
@@ -272,28 +271,28 @@
         "participants": 321,
         "registrations": 374,
         "averageEvents": 1.17,
-        "repeatShare": 0.14641744548286603
+        "repeatShare": 0.11838006230529595
       },
       {
         "role": "Сотрудник",
         "participants": 120,
         "registrations": 195,
         "averageEvents": 1.62,
-        "repeatShare": 0.39166666666666666
+        "repeatShare": 0.325
       },
       {
         "role": "Неизвестно",
         "participants": 153,
         "registrations": 203,
         "averageEvents": 1.33,
-        "repeatShare": 0.2549019607843137
+        "repeatShare": 0.2222222222222222
       }
     ],
-    "repeatPeople": 133,
+    "repeatPeople": 111,
     "mainRepeatPeople": 92,
-    "waveAddedRepeatPeople": 41,
-    "repeatShare": 0.2239057239057239,
-    "repeatRegistrationShare": 0.4028497409326425,
+    "waveAddedRepeatPeople": 19,
+    "repeatShare": 0.18686868686868688,
+    "repeatRegistrationShare": 0.3743523316062176,
     "topPairs": [
       {
         "first": "Казанский марафон",
@@ -353,270 +352,77 @@
     }
   },
   "wave": {
+    "attendance": {
+      "registered": 1285,
+      "attended": 409,
+      "notAttended": 876,
+      "attendanceRate": 0.31828793774319064,
+      "handwritten": 24
+    },
     "statuses": [
       {
         "status": "Студент",
-        "participants": 256,
-        "share": 0.3110571081409477
+        "registered": 309,
+        "attended": 87,
+        "notAttended": 222,
+        "attendanceRate": 0.2815533980582524
       },
       {
         "status": "Выпускник",
-        "participants": 126,
-        "share": 0.15309842041312272
+        "registered": 353,
+        "attended": 106,
+        "notAttended": 247,
+        "attendanceRate": 0.3002832861189802
       },
       {
         "status": "Сотрудник",
-        "participants": 215,
-        "share": 0.26123936816524906
+        "registered": 253,
+        "attended": 90,
+        "notAttended": 163,
+        "attendanceRate": 0.3557312252964427
       },
       {
         "status": "Внешний гость",
-        "participants": 226,
-        "share": 0.27460510328068044
+        "registered": 301,
+        "attended": 100,
+        "notAttended": 201,
+        "attendanceRate": 0.33222591362126247
+      },
+      {
+        "status": "Не указан",
+        "registered": 69,
+        "attended": 26,
+        "notAttended": 43,
+        "attendanceRate": 0.37681159420289856
       }
     ],
-    "channels": [
-      {
-        "channel": "Меня позвал сотрудник НИУ ВШЭ",
-        "participants": 159,
-        "share": 0.19319562575941676
-      },
-      {
-        "channel": "Рассылка по корпоративной почте",
-        "participants": 143,
-        "share": 0.17375455650060753
-      },
-      {
-        "channel": "Меня позвал студент НИУ ВШЭ",
-        "participants": 129,
-        "share": 0.15674362089914945
-      },
-      {
-        "channel": "Телеграм-канал «Вышка для своих»",
-        "participants": 99,
-        "share": 0.12029161603888214
-      },
-      {
-        "channel": "Меня позвал выпускник НИУ ВШЭ",
-        "participants": 61,
-        "share": 0.07411907654921021
-      },
-      {
-        "channel": "Сторис HSE App X",
-        "participants": 53,
-        "share": 0.06439854191980558
-      },
-      {
-        "channel": "Соцсети ВШЭ",
-        "participants": 38,
-        "share": 0.046172539489671933
-      },
-      {
-        "channel": "Соцсети сообщества выпускников ВШЭ Alumni",
-        "participants": 33,
-        "share": 0.040097205346294046
-      },
-      {
-        "channel": "Телеграм канал «Спортивная Вышка»",
-        "participants": 26,
-        "share": 0.031591737545565005
-      },
-      {
-        "channel": "Канал «Афиша Вышки»",
-        "participants": 14,
-        "share": 0.01701093560145808
-      },
-      {
-        "channel": "Другие ответы",
-        "participants": 68,
-        "share": 0.08262454434993925
-      }
-    ],
-    "channelAudience": [
-      {
-        "channel": "Меня позвал сотрудник НИУ ВШЭ",
-        "total": 159,
-        "student": 18,
-        "alumni": 8,
-        "staff": 47,
-        "external": 86
-      },
-      {
-        "channel": "Меня позвал студент НИУ ВШЭ",
-        "total": 129,
-        "student": 62,
-        "alumni": 5,
-        "staff": 0,
-        "external": 62
-      },
-      {
-        "channel": "Меня позвал выпускник НИУ ВШЭ",
-        "total": 61,
-        "student": 2,
-        "alumni": 22,
-        "staff": 0,
-        "external": 37
-      },
-      {
-        "channel": "Рассылка по корпоративной почте",
-        "total": 143,
-        "student": 32,
-        "alumni": 6,
-        "staff": 96,
-        "external": 9
-      },
-      {
-        "channel": "Сторис HSE App X",
-        "total": 53,
-        "student": 50,
-        "alumni": 1,
-        "staff": 2,
-        "external": 0
-      },
-      {
-        "channel": "Телеграм-канал «Вышка для своих»",
-        "total": 99,
-        "student": 25,
-        "alumni": 38,
-        "staff": 26,
-        "external": 10
-      },
-      {
-        "channel": "Соцсети сообщества выпускников ВШЭ Alumni",
-        "total": 33,
-        "student": 11,
-        "alumni": 19,
-        "staff": 3,
-        "external": 0
-      }
-    ],
-    "personalInvitations": 349,
-    "daily": [
-      {
-        "date": "2026-05-21",
-        "submissions": 1
-      },
-      {
-        "date": "2026-05-22",
-        "submissions": 57
-      },
-      {
-        "date": "2026-05-23",
-        "submissions": 34
-      },
-      {
-        "date": "2026-05-24",
-        "submissions": 11
-      },
-      {
-        "date": "2026-05-25",
-        "submissions": 29
-      },
-      {
-        "date": "2026-05-26",
-        "submissions": 11
-      },
-      {
-        "date": "2026-05-27",
-        "submissions": 12
-      },
-      {
-        "date": "2026-05-28",
-        "submissions": 7
-      },
-      {
-        "date": "2026-05-29",
-        "submissions": 14
-      },
-      {
-        "date": "2026-05-30",
-        "submissions": 11
-      },
-      {
-        "date": "2026-05-31",
-        "submissions": 3
-      },
-      {
-        "date": "2026-06-01",
-        "submissions": 16
-      },
-      {
-        "date": "2026-06-02",
-        "submissions": 8
-      },
-      {
-        "date": "2026-06-03",
-        "submissions": 12
-      },
-      {
-        "date": "2026-06-04",
-        "submissions": 99
-      },
-      {
-        "date": "2026-06-05",
-        "submissions": 111
-      },
-      {
-        "date": "2026-06-06",
-        "submissions": 36
-      },
-      {
-        "date": "2026-06-07",
-        "submissions": 9
-      },
-      {
-        "date": "2026-06-08",
-        "submissions": 65
-      },
-      {
-        "date": "2026-06-09",
-        "submissions": 49
-      },
-      {
-        "date": "2026-06-10",
-        "submissions": 65
-      },
-      {
-        "date": "2026-06-11",
-        "submissions": 74
-      },
-      {
-        "date": "2026-06-12",
-        "submissions": 49
-      },
-      {
-        "date": "2026-06-13",
-        "submissions": 60
-      },
-      {
-        "date": "2026-06-14",
-        "submissions": 8
-      }
-    ],
-    "peakTwoDays": 210,
-    "peakDate": "2026-06-05",
-    "peakSubmissions": 111,
     "family": {
-      "indicated": 202,
-      "notIndicated": 621,
+      "indicated": 188,
+      "notIndicated": 1097,
+      "attendedIndicated": 64,
+      "attendedNotIndicated": 345,
       "ageMentions": [
         {
           "group": "Младше 6 лет",
-          "mentions": 33
+          "mentions": 46,
+          "attendedMentions": 19
         },
         {
           "group": "6 - 12 лет",
-          "mentions": 70
+          "mentions": 95,
+          "attendedMentions": 25
         },
         {
           "group": "Старше 12 лет",
-          "mentions": 125
+          "mentions": 89,
+          "attendedMentions": 35
         }
       ]
     },
     "overlap": {
-      "matched": 57,
-      "notMatched": 766
+      "matched": 28,
+      "notMatched": 1235,
+      "total": 1263
     }
   },
   "quality": {
@@ -627,9 +433,13 @@
     "unknownRoles": 156,
     "unknownRolesShare": 0.2613065326633166,
     "emptyRows": 3,
-    "uniqueWaveEmails": 784,
-    "sharedEmailGroups": 29,
     "departmentVariants": 110,
+    "waveTechnicalRows": 2,
+    "waveUnknownStatus": 69,
+    "waveUnknownStatusShare": 0.053696498054474705,
+    "waveDuplicateNames": 22,
+    "waveAttendanceConflicts": 5,
+    "waveNonstandardFamilyAnswers": 4,
     "missingEmailByEvent": [
       {
         "event": "Плавательный фестиваль",

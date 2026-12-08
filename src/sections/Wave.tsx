@@ -1,197 +1,143 @@
-import { CalendarCheck2, HeartHandshake, MailCheck, UsersRound } from 'lucide-react'
-import {
-  CartesianGrid,
-  Cell,
-  Line,
-  LineChart,
-  Pie,
-  PieChart,
-  ReferenceArea,
-  ReferenceDot,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
+import { Baby, UserRoundCheck, UserRoundX, UsersRound } from 'lucide-react'
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import { BarList, Insight, MetricCard, Panel } from '@/components/DashboardUI'
 import { ChartTooltip } from '@/components/ChartTooltip'
-import {
-  channelLabel,
-  colors,
-  data,
-  formatLongDate,
-  formatNumber,
-  formatPercent,
-  formatShortDate,
-  statusColors,
-} from '@/lib/dashboard'
+import { colors, data, formatNumber, formatPercent, statusColors } from '@/lib/dashboard'
 
 export function Wave() {
-  const channelBars = [...data.wave.channels]
-    .sort((a, b) => b.participants - a.participants)
+  const { attendance, family, overlap } = data.wave
+  const conversionBars = [...data.wave.statuses]
+    .sort((a, b) => b.attendanceRate - a.attendanceRate)
     .map((row) => ({
-      label: channelLabel(row.channel),
-      value: row.participants,
-      detail: formatPercent(row.share),
-      color: row.channel.startsWith('Меня позвал') ? colors.green : colors.blue,
+      label: row.status,
+      value: Number((row.attendanceRate * 100).toFixed(1)),
+      detail: `${row.attended} из ${row.registered}`,
+      color: statusColors[row.status],
     }))
-  const ageBars = data.wave.family.ageMentions.map((row, index) => ({
+  const ageBars = family.ageMentions.map((row, index) => ({
     label: row.group.replace(' - ', '–'),
     value: row.mentions,
+    detail: `${row.attendedMentions} среди пришедших`,
     color: [colors.lightBlue, colors.blue, colors.green][index],
   }))
-  const totalOverlap = data.wave.overlap.matched + data.wave.overlap.notMatched
+  const staff = data.wave.statuses.find((row) => row.status === 'Сотрудник')
+  const students = data.wave.statuses.find((row) => row.status === 'Студент')
 
   return (
     <div className="page-stack">
       <div className="metric-grid">
         <MetricCard
-          label="Участники после очистки"
-          value={formatNumber(data.meta.waveCleanRegistrations)}
-          detail={`${data.meta.waveRawRegistrations} исходных отправок · ${data.meta.removedWaveDuplicates} повторов удалено`}
+          label="Зарегистрировались"
+          value={formatNumber(attendance.registered)}
+          detail={`${data.quality.waveTechnicalRows} технические строки удалено · повторные ФИО сохранены`}
           icon={UsersRound}
         />
         <MetricCard
-          label="Личные приглашения"
-          value={formatNumber(data.wave.personalInvitations)}
-          detail={`${formatPercent(data.wave.personalInvitations / data.meta.waveCleanRegistrations)} участников · крупнейший блок привлечения`}
-          icon={HeartHandshake}
+          label="Фактически пришли"
+          value={formatNumber(attendance.attended)}
+          detail={`${formatPercent(attendance.attendanceRate)} регистраций · включая ${attendance.handwritten} вписанных от руки`}
+          icon={UserRoundCheck}
           accent="green"
         />
         <MetricCard
-          label="Пик 4–5 июня"
-          value={formatNumber(data.wave.peakTwoDays)}
-          detail={`${formatPercent(data.wave.peakTwoDays / data.meta.waveRawRegistrations)} всех исходных отправок`}
-          icon={CalendarCheck2}
+          label="Не пришли"
+          value={formatNumber(attendance.notAttended)}
+          detail={`${formatPercent(attendance.notAttended / attendance.registered)} зарегистрированных`}
+          icon={UserRoundX}
           accent="orange"
         />
         <MetricCard
           label="Указали возраст детей"
-          value={formatNumber(data.wave.family.indicated)}
-          detail={`${formatPercent(data.wave.family.indicated / data.meta.waveCleanRegistrations)} участников · семейная нагрузка требует уточнения`}
-          icon={MailCheck}
+          value={formatNumber(family.indicated)}
+          detail={`${formatPercent(family.indicated / attendance.registered)} регистраций · ${family.attendedIndicated} среди пришедших`}
+          icon={Baby}
           accent="navy"
         />
       </div>
 
       <Panel
-        title="Динамика отправок формы"
-        subtitle="21 мая — 14 июня 2026 · все исходные отправки, включая повторные"
-        action={<span className="chart-peak-label">Пик: {data.wave.peakSubmissions} · {formatShortDate(data.wave.peakDate)}</span>}
+        title="Конверсия регистрации в посещение"
+        subtitle="Актуальная таблица с отметками посетивших · все содержательные записи"
+        action={<span className="chart-peak-label">{formatPercent(attendance.attendanceRate)} пришли</span>}
       >
-        <div className="chart-container wave-line-chart" aria-label="Отправки формы на Волну по дням">
-          <ResponsiveContainer width="100%" height={320}>
-            <LineChart data={data.wave.daily} margin={{ top: 18, right: 18, left: -14, bottom: 0 }} accessibilityLayer>
-              <CartesianGrid vertical={false} stroke={colors.grid} />
-              <XAxis
-                dataKey="date"
-                tickFormatter={formatShortDate}
-                tickLine={false}
-                axisLine={false}
-                interval={3}
-                tick={{ fill: '#607180', fontSize: 12 }}
-              />
-              <YAxis tickLine={false} axisLine={false} tick={{ fill: '#607180', fontSize: 12 }} />
-              <Tooltip content={<ChartTooltip suffix=" отправок" />} labelFormatter={(label) => formatLongDate(String(label))} />
-              <ReferenceArea x1="2026-06-04" x2="2026-06-05" fill={colors.orange} fillOpacity={0.12} />
-              <Line type="monotone" dataKey="submissions" name="Отправки" stroke={colors.blue} strokeWidth={2.5} dot={{ r: 3, fill: colors.blue, strokeWidth: 0 }} activeDot={{ r: 5 }} />
-              <ReferenceDot x={data.wave.peakDate} y={data.wave.peakSubmissions} r={6} fill={colors.orange} stroke="#F7F9FB" strokeWidth={3} />
-            </LineChart>
-          </ResponsiveContainer>
+        <div className="overlap-number">
+          <strong>{formatNumber(attendance.attended)}</strong>
+          <span>подтверждённых посещений из {formatNumber(attendance.registered)} регистраций</span>
         </div>
-        <Insight label="Планирование кампании" tone="orange">
-          На 4–5 июня пришлось <strong>210 отправок (24,7%)</strong>, максимум — <strong>111 отправок 5 июня</strong>. Чтобы объяснить всплески, нужен календарь публикаций и рассылок.
+        <div className="composition-bar overlap-bar" aria-label="Фактическая явка на Волну">
+          <span style={{ width: `${attendance.attendanceRate * 100}%`, backgroundColor: colors.green }} />
+          <span style={{ width: `${attendance.notAttended / attendance.registered * 100}%`, backgroundColor: colors.grey }} />
+        </div>
+        <div className="overlap-legend">
+          <span><i style={{ backgroundColor: colors.green }} />Пришли: <strong>{attendance.attended}</strong></span>
+          <span><i style={{ backgroundColor: colors.grey }} />Не пришли: <strong>{attendance.notAttended}</strong></span>
+        </div>
+        <Insight label="Правило явки" tone="green">
+          Отметка «участник» означает посещение. В расчёт также включены <strong>{attendance.handwritten} человек, вписанных от руки на месте</strong>. Все остальные зарегистрировались, но не пришли.
         </Insight>
       </Panel>
 
       <div className="two-column-grid wave-main-grid">
-        <Panel title="Каналы привлечения" subtitle="Последние ответы 823 участников · топ-10 и другие ответы">
-          <BarList items={channelBars} />
-          <Insight label="Главный канал" tone="green">
-            Три варианта личных приглашений принесли <strong>349 участников (42,4%)</strong>. Стоит дать амбассадорам готовые материалы и ссылки с UTM-метками.
+        <Panel title="Конверсия по статусам" subtitle="Доля пришедших внутри каждой группы">
+          <BarList items={conversionBars} max={45} valueSuffix="%" />
+          <Insight label="Различие аудиторий" tone="orange">
+            Среди известных статусов выше конверсия сотрудников — <strong>{formatPercent(staff?.attendanceRate ?? 0)}</strong>; у студентов — <strong>{formatPercent(students?.attendanceRate ?? 0)}</strong>. Это описательное различие, а не доказательство причины.
           </Insight>
         </Panel>
 
-        <Panel title="Статусы участников" subtitle="Самостоятельно выбранный статус в форме">
+        <Panel title="Статусы зарегистрированных" subtitle="Статус из актуальной таблицы · неизвестные не перераспределяются">
           <div className="status-chart-layout">
             <div className="donut-wrap status-donut">
               <ResponsiveContainer width="100%" height={230}>
                 <PieChart>
-                  <Pie data={data.wave.statuses} dataKey="participants" nameKey="status" innerRadius={66} outerRadius={94} paddingAngle={3} stroke="none">
+                  <Pie data={data.wave.statuses} dataKey="registered" nameKey="status" innerRadius={66} outerRadius={94} paddingAngle={3} stroke="none">
                     {data.wave.statuses.map((entry) => <Cell key={entry.status} fill={statusColors[entry.status]} />)}
                   </Pie>
                   <Tooltip content={<ChartTooltip suffix=" чел." />} />
                 </PieChart>
               </ResponsiveContainer>
-              <div className="donut-center"><strong>823</strong><span>участника</span></div>
+              <div className="donut-center"><strong>{formatNumber(attendance.registered)}</strong><span>регистраций</span></div>
             </div>
             <div className="legend-list status-legend">
               {data.wave.statuses.map((entry) => (
                 <div key={entry.status}>
                   <i style={{ backgroundColor: statusColors[entry.status] }} />
                   <span>{entry.status}</span>
-                  <strong>{entry.participants}</strong>
-                  <small>{formatPercent(entry.share)}</small>
+                  <strong>{entry.registered}</strong>
+                  <small>{formatPercent(entry.registered / attendance.registered)}</small>
                 </div>
               ))}
             </div>
           </div>
-          <p className="panel-footnote">«Волна» объединяет несколько аудиторий, а не работает только со студентами.</p>
+          <p className="panel-footnote">У {data.quality.waveUnknownStatus} записей статус отсутствует или не распознан; они показаны отдельно.</p>
         </Panel>
       </div>
 
-      <details className="channel-details">
-        <summary>
-          <span>Состав аудитории по ключевым каналам</span>
-          <small>7 каналов · абсолютные значения</small>
-        </summary>
-        <div className="table-scroll">
-          <table className="data-table channel-table">
-            <thead>
-              <tr><th>Канал</th><th>Всего</th><th>Студенты</th><th>Выпускники</th><th>Сотрудники</th><th>Внешние гости</th></tr>
-            </thead>
-            <tbody>
-              {data.wave.channelAudience.map((row) => (
-                <tr key={row.channel}>
-                  <td>{channelLabel(row.channel)}</td>
-                  <td><strong>{row.total}</strong></td>
-                  <td>{row.student}</td><td>{row.alumni}</td><td>{row.staff}</td><td>{row.external}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className="channel-insights">
-          <p><strong>67,1%</strong> пришедших через корпоративную рассылку — сотрудники.</p>
-          <p><strong>94,3%</strong> ответов из HSE App X — студенты.</p>
-        </div>
-      </details>
-
       <div className="two-column-grid family-grid">
-        <Panel title="Семейный формат">
+        <Panel title="Семейный формат" subtitle="Только стандартные возрастные категории">
           <div className="family-summary">
-            <div><strong>202</strong><span>указали возрастную категорию</span></div>
-            <div><strong>621</strong><span>не указали возраст детей</span></div>
+            <div><strong>{family.indicated}</strong><span>указали возрастную категорию</span></div>
+            <div><strong>{family.attendedIndicated}</strong><span>из них фактически пришли</span></div>
           </div>
           <BarList items={ageBars} />
-          <p className="panel-footnote">Категории могут встречаться в одном ответе, поэтому сумма упоминаний больше 202.</p>
+          <p className="panel-footnote">Категории могут встречаться в одном ответе. Сумма упоминаний не равна числу детей; {data.quality.waveNonstandardFamilyAnswers} нестандартных ответа не включены.</p>
         </Panel>
 
-        <Panel title="Пересечение с другими событиями" subtitle="Сопоставление только по нормализованному ФИО, без e-mail">
+        <Panel title="Пересечение с другими событиями" subtitle="Уникальные нормализованные ФИО · без e-mail">
           <div className="overlap-number">
-            <strong>{formatPercent(data.wave.overlap.matched / totalOverlap)}</strong>
-            <span>участников «Волны» сопоставились с основной таблицей</span>
+            <strong>{formatPercent(overlap.matched / overlap.total)}</strong>
+            <span>уникальных участников «Волны» сопоставились с основной таблицей</span>
           </div>
           <div className="composition-bar overlap-bar" aria-label="Пересечение аудитории Волны с основной таблицей">
-            <span style={{ width: `${data.wave.overlap.matched / totalOverlap * 100}%`, backgroundColor: colors.orange }} />
-            <span style={{ width: `${data.wave.overlap.notMatched / totalOverlap * 100}%`, backgroundColor: colors.blue }} />
+            <span style={{ width: `${overlap.matched / overlap.total * 100}%`, backgroundColor: colors.orange }} />
+            <span style={{ width: `${overlap.notMatched / overlap.total * 100}%`, backgroundColor: colors.blue }} />
           </div>
           <div className="overlap-legend">
-            <span><i style={{ backgroundColor: colors.orange }} />Есть совпадение: <strong>{data.wave.overlap.matched}</strong></span>
-            <span><i style={{ backgroundColor: colors.blue }} />Не найдено: <strong>{data.wave.overlap.notMatched}</strong></span>
+            <span><i style={{ backgroundColor: colors.orange }} />Есть совпадение: <strong>{overlap.matched}</strong></span>
+            <span><i style={{ backgroundColor: colors.blue }} />Не найдено: <strong>{overlap.notMatched}</strong></span>
           </div>
           <Insight label="Не путать с новой аудиторией" tone="neutral">
-            Отсутствие совпадения не доказывает, что человек новый: возможны ошибки и разные записи ФИО. Совпадения по ФИО также могут включать полных тёзок.
+            Сопоставлено {overlap.matched} из {formatNumber(overlap.total)} уникальных ФИО. Отсутствие совпадения не доказывает, что человек новый: возможны ошибки распознавания, разные записи ФИО и полные тёзки.
           </Insight>
         </Panel>
       </div>

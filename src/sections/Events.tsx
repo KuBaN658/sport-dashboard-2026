@@ -17,7 +17,7 @@ export function Events() {
       const matchesQuery = eventLabel(event.event).toLocaleLowerCase('ru').includes(normalizedQuery)
       const matchesSource = source === 'all'
         || (source === 'main' && event.source === 'Основная таблица')
-        || (source === 'wave' && event.source === 'Отдельная форма')
+        || (source === 'wave' && event.source === 'Таблица посещаемости')
       return matchesQuery && matchesSource
     })
     return filtered.sort((a, b) => {
@@ -30,11 +30,11 @@ export function Events() {
   const selected = data.events.find((event) => event.event === selectedName) ?? data.events[0]
   const selectedRole = data.rolesByEvent.find((role) => role.event === selected.event)
   const selectedMissing = data.quality.missingEmailByEvent.find((row) => row.event === selected.event)
-  const isWave = selected.source === 'Отдельная форма'
+  const isWave = selected.source === 'Таблица посещаемости'
   const composition = isWave
     ? data.wave.statuses.map((row) => ({
         label: row.status,
-        value: row.participants,
+        value: row.registered,
         color: statusColors[row.status],
       }))
     : [
@@ -104,14 +104,14 @@ export function Events() {
                     <tr key={event.event} className={selected.event === event.event ? 'selected-row' : ''}>
                       <td>
                         <button type="button" onClick={() => setSelectedName(event.event)} aria-pressed={selected.event === event.event}>
-                          <i className={event.source === 'Отдельная форма' ? 'event-dot wave' : 'event-dot'} />
+                          <i className={event.source === 'Таблица посещаемости' ? 'event-dot wave' : 'event-dot'} />
                           {eventLabel(event.event)}
                         </button>
                       </td>
                       <td>
                         <strong>{formatNumber(event.registrations)}</strong>
                         <span className="mini-track" aria-hidden="true">
-                          <i style={{ width: `${Math.max(event.registrations / data.meta.waveCleanRegistrations * 100, 1)}%` }} />
+                          <i style={{ width: `${Math.max(event.registrations / data.meta.waveRegistrations * 100, 1)}%` }} />
                         </span>
                       </td>
                       <td>{formatPercent(event.share)}</td>
@@ -132,11 +132,11 @@ export function Events() {
 
         <Panel title="Состав участников" subtitle="Выбранное мероприятие" className="event-detail-panel">
           <div className="selected-event-heading">
-            <span>{isWave ? 'Отдельная форма' : 'Основная таблица'}</span>
+            <span>{isWave ? 'Таблица посещаемости' : 'Основная таблица'}</span>
             <h3>{eventLabel(selected.event)}</h3>
             <div>
               <strong>{formatNumber(selected.registrations)}</strong>
-              <span>регистраций после очистки</span>
+              <span>регистраций</span>
             </div>
           </div>
 
@@ -159,6 +159,16 @@ export function Events() {
               </div>
             ))}
           </div>
+
+          {isWave && (
+            <div className="quality-note">
+              <UsersRound size={19} aria-hidden="true" />
+              <div>
+                <strong>Пришли: {data.wave.attendance.attended} из {selected.registrations}</strong>
+                <span>{formatPercent(data.wave.attendance.attendanceRate)} регистраций · не пришли {data.wave.attendance.notAttended}</span>
+              </div>
+            </div>
+          )}
 
           {!isWave && selectedMissing && (
             <div className={selectedMissing.share > 0.5 ? 'quality-note warning' : 'quality-note'}>

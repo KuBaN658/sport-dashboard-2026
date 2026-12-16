@@ -1,0 +1,60 @@
+import { ClipboardList, DoorOpen, UsersRound } from 'lucide-react'
+import { BarList, Insight, MetricCard, Panel } from '@/components/DashboardUI'
+import { colors, data, formatNumber, formatPercent, statusColors } from '@/lib/dashboard'
+
+export function RunningMeeting() {
+  const { attendance, statuses } = data.runningMeeting
+  const registered = data.meta.runningMeetingRegistrations
+  const shareOfRegistered = (value: number) => formatPercent(value / registered)
+
+  return (
+    <div className="page-stack">
+      <div className="metric-grid metric-grid-three">
+        <MetricCard
+          label="Пришли всего"
+          value={formatNumber(attendance.attended)}
+          detail={`${attendance.registeredAttended} по регистрации и ${attendance.walkIns} без неё`}
+          icon={UsersRound}
+          accent="navy"
+        />
+        <MetricCard
+          label="Зарегистрировались"
+          value={formatNumber(registered)}
+          detail={`Из них пришли ${attendance.registeredAttended} (${shareOfRegistered(attendance.registeredAttended)})`}
+          icon={ClipboardList}
+        />
+        <MetricCard
+          label="Пришли без регистрации"
+          value={formatNumber(attendance.walkIns)}
+          detail={`${shareOfRegistered(attendance.walkIns)} от числа зарегистрировавшихся`}
+          icon={DoorOpen}
+          accent="green"
+        />
+      </div>
+
+      <div className="two-column-grid">
+        <Panel title="Явка и регистрация" subtitle={`Доли от ${registered} зарегистрировавшихся`}>
+          <BarList max={registered} items={[
+            { label: 'Пришли по регистрации', value: attendance.registeredAttended, detail: shareOfRegistered(attendance.registeredAttended) },
+            { label: 'Пришли без регистрации', value: attendance.walkIns, detail: shareOfRegistered(attendance.walkIns), color: colors.green },
+            { label: 'Не пришли', value: attendance.notAttended, detail: shareOfRegistered(attendance.notAttended), color: colors.grey },
+          ]} />
+        </Panel>
+        <Panel title="Кто пришёл" subtitle={`Доли от ${attendance.attended} посетителей`}>
+          <BarList max={attendance.attended} items={statuses.map((row) => ({
+            label: row.status,
+            value: row.attended,
+            detail: formatPercent(row.attended / attendance.attended),
+            color: statusColors[row.status],
+          }))} />
+        </Panel>
+      </div>
+
+      <Insight label="Как считали" tone="neutral">
+        Явка по регистрации отмечена плюсами в печатном списке. Рукописные записи учтены как визиты без регистрации.
+        Для совмещённых статусов сотрудник имеет приоритет перед студентом, а студент перед выпускником.
+        В категорию «Другие» вошли друг Вышки и два участника из союза любителей бега.
+      </Insight>
+    </div>
+  )
+}

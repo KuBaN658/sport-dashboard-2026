@@ -8,106 +8,113 @@
     "waveSourceRows": 1287,
     "waveRegistrations": 1285,
     "waveUniquePeople": 1263,
-    "totalRegistrations": 2057,
-    "combinedUniquePeople": 1829,
-    "events": 16
+    "runningMeetingRegistrations": 53,
+    "totalRegistrations": 2110,
+    "combinedUniquePeople": 1877,
+    "events": 17
   },
   "events": [
     {
       "event": "Встреча с оч Великая",
       "registrations": 70,
       "source": "Основная таблица",
-      "share": 0.03403014098201264
+      "share": 0.03317535545023697
     },
     {
       "event": "Встреча с титаном",
       "registrations": 11,
       "source": "Основная таблица",
-      "share": 0.0053475935828877
+      "share": 0.005213270142180095
     },
     {
       "event": "Закрытие горнолыжного сезона",
       "registrations": 82,
       "source": "Основная таблица",
-      "share": 0.03986387943607195
+      "share": 0.03886255924170616
     },
     {
       "event": "Марстер-класс плаванье",
       "registrations": 23,
       "source": "Основная таблица",
-      "share": 0.01118133203694701
+      "share": 0.010900473933649289
     },
     {
       "event": "Мастер-класс танцы",
       "registrations": 13,
       "source": "Основная таблица",
-      "share": 0.006319883325230919
+      "share": 0.006161137440758294
     },
     {
       "event": "Музей спорта март",
       "registrations": 70,
       "source": "Основная таблица",
-      "share": 0.03403014098201264
+      "share": 0.03317535545023697
     },
     {
       "event": "Музей спорта Сильнов",
       "registrations": 22,
       "source": "Основная таблица",
-      "share": 0.0106951871657754
+      "share": 0.01042654028436019
     },
     {
       "event": "Настольный теннис",
       "registrations": 154,
       "source": "Основная таблица",
-      "share": 0.0748663101604278
+      "share": 0.07298578199052133
     },
     {
       "event": "Пробежка, заплыв",
       "registrations": 42,
       "source": "Основная таблица",
-      "share": 0.020418084589207585
+      "share": 0.01990521327014218
     },
     {
       "event": "Рекорд России гребля-индор 50 км",
       "registrations": 41,
       "source": "Основная таблица",
-      "share": 0.019931939718035974
+      "share": 0.01943127962085308
     },
     {
       "event": "Спортивный понедельник март",
       "registrations": 22,
       "source": "Основная таблица",
-      "share": 0.0106951871657754
+      "share": 0.01042654028436019
     },
     {
       "event": "Казанский марафон",
       "registrations": 51,
       "source": "Основная таблица",
-      "share": 0.024793388429752067
+      "share": 0.024170616113744076
     },
     {
       "event": "Белые ночи",
       "registrations": 42,
       "source": "Основная таблица",
-      "share": 0.020418084589207585
+      "share": 0.01990521327014218
     },
     {
       "event": "Московский марафон",
       "registrations": 66,
       "source": "Основная таблица",
-      "share": 0.03208556149732621
+      "share": 0.031279620853080566
     },
     {
       "event": "Плавательный фестиваль",
       "registrations": 63,
       "source": "Основная таблица",
-      "share": 0.030627126883811376
+      "share": 0.02985781990521327
     },
     {
       "event": "Вышка на одной волне",
       "registrations": 1285,
       "source": "Таблица посещаемости",
-      "share": 0.6246961594555177
+      "share": 0.6090047393364929
+    },
+    {
+      "event": "Встреча бегового клуба",
+      "registrations": 53,
+      "source": "Список явки",
+      "share": 0.025118483412322274
     }
   ],
   "rolesByEvent": [
@@ -350,6 +357,48 @@
       "repeat": 47,
       "allThree": 25
     }
+  },
+  "runningMeeting": {
+    "event": "Встреча бегового клуба",
+    "date": "15.12.2026",
+    "attendance": {
+      "attended": 54,
+      "registeredAttended": 37,
+      "notAttended": 16,
+      "walkIns": 17
+    },
+    "statuses": [
+      {
+        "status": "Студент",
+        "registered": 17,
+        "attended": 15,
+        "walkIns": 5
+      },
+      {
+        "status": "Выпускник",
+        "registered": 7,
+        "attended": 4,
+        "walkIns": 0
+      },
+      {
+        "status": "Лицеист",
+        "registered": 0,
+        "attended": 0,
+        "walkIns": 0
+      },
+      {
+        "status": "Сотрудник",
+        "registered": 28,
+        "attended": 32,
+        "walkIns": 10
+      },
+      {
+        "status": "Другие",
+        "registered": 1,
+        "attended": 3,
+        "walkIns": 2
+      }
+    ]
   },
   "wave": {
     "attendance": {

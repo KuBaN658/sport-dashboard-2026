@@ -17,7 +17,9 @@ export const colors = {
 export const statusColors: Record<string, string> = {
   Студент: colors.blue,
   Выпускник: colors.lightBlue,
+  Лицеист: colors.green,
   Сотрудник: colors.orange,
+  Другие: colors.grey,
   'Внешний гость': colors.green,
   'Не указан': colors.grey,
 }
@@ -47,7 +49,7 @@ export function formatPercent(value: number, digits = 1) {
   return `${(value * 100).toFixed(digits).replace('.', ',')}%`
 }
 
-export type SectionId = 'overview' | 'events' | 'retention' | 'wave' | 'quality'
+export type SectionId = 'overview' | 'events' | 'retention' | 'wave' | 'running-meeting' | 'quality'
 export type EventRow = (typeof data.events)[number]
 export type RoleRow = (typeof data.rolesByEvent)[number]
 export type BarItem = { label: string; value: number; detail?: string; color?: string }

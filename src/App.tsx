@@ -7,6 +7,7 @@ import {
   Database,
   Download,
   FileQuestion,
+  Footprints,
   LayoutDashboard,
   Repeat2,
   Waves,
@@ -16,15 +17,17 @@ import { Overview } from '@/sections/Overview'
 import { Events } from '@/sections/Events'
 import { Retention } from '@/sections/Retention'
 import { Wave } from '@/sections/Wave'
+import { RunningMeeting } from '@/sections/RunningMeeting'
 import { Quality } from '@/sections/Quality'
 import { data, eventLabel, formatNumber, formatPercent } from '@/lib/dashboard'
 import type { SectionId } from '@/lib/dashboard'
 
 const sections = [
   { id: 'overview' as SectionId, label: 'Обзор', icon: LayoutDashboard, title: 'Спортивные мероприятия — 2026', subtitle: 'Охват, аудитория и ключевые возможности для спортивной дирекции' },
-  { id: 'events' as SectionId, label: 'Мероприятия', icon: CalendarDays, title: 'Мероприятия и аудитория', subtitle: 'Сравнение охвата и состава участников по 16 событиям' },
+  { id: 'events' as SectionId, label: 'Мероприятия', icon: CalendarDays, title: 'Мероприятия и аудитория', subtitle: `Сравнение охвата и состава участников по ${data.meta.events} событиям` },
   { id: 'retention' as SectionId, label: 'Удержание', icon: Repeat2, title: 'Повторная активность', subtitle: 'Кто возвращается и какие события образуют устойчивые связи' },
   { id: 'wave' as SectionId, label: 'Волна', icon: Waves, title: 'Вышка на одной волне', subtitle: 'Фактическая явка, конверсия по статусам и семейный формат' },
+  { id: 'running-meeting' as SectionId, label: 'Встреча бегового клуба', icon: Footprints, title: data.runningMeeting.event, subtitle: `${data.runningMeeting.date} · Явка и состав участников` },
   { id: 'quality' as SectionId, label: 'Данные', icon: Database, title: 'Качество данных', subtitle: 'Ограничения анализа актуальных исходных таблиц' },
 ]
 
@@ -61,21 +64,29 @@ export default function App() {
   const exportCsv = () => {
     const escape = (value: string | number) => `"${String(value).replaceAll('"', '""')}"`
     const rows = [
-      ['Мероприятие', 'Источник', 'Регистрации', 'Доля всех регистраций', 'Пришли', 'Не пришли', 'Конверсия', 'Студент или выпускник', 'Сотрудник', 'Роль неизвестна'],
+      ['Мероприятие', 'Источник', 'Регистрации', 'Доля всех регистраций', 'Пришли', 'Не пришли', 'Конверсия', 'Студент или выпускник', 'Сотрудник', 'Роль неизвестна', 'Пришли без регистрации', 'Студенты (рег.)', 'Выпускники (рег.)', 'Лицеисты (рег.)', 'Другие (рег.)'],
       ...data.events.map((event) => {
         const roles = data.rolesByEvent.find((row) => row.event === event.event)
         const isWave = event.source === 'Таблица посещаемости'
+        const meeting = event.event === data.runningMeeting.event ? data.runningMeeting : undefined
+        const meetingRegistrationsByRole = (status: string) => meeting?.statuses.find((row) => row.status === status)?.registered ?? ''
         return [
           eventLabel(event.event),
           event.source,
           event.registrations,
           `${(event.share * 100).toFixed(1).replace('.', ',')}%`,
-          isWave ? data.wave.attendance.attended : '',
-          isWave ? data.wave.attendance.notAttended : '',
-          isWave ? formatPercent(data.wave.attendance.attendanceRate) : '',
+          isWave ? data.wave.attendance.attended : meeting?.attendance.attended ?? '',
+          isWave ? data.wave.attendance.notAttended : meeting?.attendance.notAttended ?? '',
+          isWave ? formatPercent(data.wave.attendance.attendanceRate)
+            : meeting ? formatPercent(meeting.attendance.registeredAttended / event.registrations) : '',
           roles?.studentsAlumni ?? '',
-          roles?.staff ?? '',
+          roles?.staff ?? meetingRegistrationsByRole('Сотрудник'),
           roles?.unknown ?? '',
+          meeting?.attendance.walkIns ?? '',
+          meetingRegistrationsByRole('Студент'),
+          meetingRegistrationsByRole('Выпускник'),
+          meetingRegistrationsByRole('Лицеист'),
+          meetingRegistrationsByRole('Другие'),
         ]
       }),
     ]
@@ -130,8 +141,8 @@ export default function App() {
           </button>
           <div className="source-stamp">
             <span>Источники</span>
-            <strong>2 таблицы · 16 событий</strong>
-            <small>«Волна»: актуальная таблица посещаемости</small>
+            <strong>{data.meta.events} событий</strong>
+            <small>Данные о явке есть для «Волны» и встречи бегового клуба</small>
           </div>
         </div>
       </aside>
@@ -141,7 +152,6 @@ export default function App() {
           <div className="mobile-brand"><Activity size={21} aria-hidden="true" /><strong>СПОРТ · 2026</strong></div>
           <div className="topbar-context"><span>Спортивная дирекция</span><strong>{current.label}</strong></div>
           <div className="topbar-actions">
-            <span className="registration-badge">Для «Волны» есть отметки явки</span>
             <button type="button" className="icon-button methodology-top" onClick={() => setMethodologyOpen(true)} aria-label="Открыть методику" title="Методика">
               <FileQuestion size={19} aria-hidden="true" />
             </button>
@@ -167,6 +177,7 @@ export default function App() {
           {activeSection === 'events' && <Events />}
           {activeSection === 'retention' && <Retention />}
           {activeSection === 'wave' && <Wave />}
+          {activeSection === 'running-meeting' && <RunningMeeting />}
           {activeSection === 'quality' && <Quality />}
 
           <footer className="dashboard-footer">
@@ -190,7 +201,7 @@ export default function App() {
             <div className="methodology-content">
               <section>
                 <h3>Что мы измеряем</h3>
-                <p>Для 15 событий основной таблицы доступны только регистрации. Для «Волны» дополнительно известно фактическое посещение: пришли {data.wave.attendance.attended} из {data.meta.waveRegistrations} ({formatPercent(data.wave.attendance.attendanceRate)}). Конверсия остальных событий не оценивается.</p>
+                <p>Для 15 событий основной таблицы доступны регистрации. Явка известна для «Волны» и встречи бегового клуба. Для встречи число регистраций включает людей из печатного списка, а число посетителей — и отмеченные плюсом строки, и рукописные записи о визитах без регистрации.</p>
               </section>
               <section>
                 <h3>Актуальный источник и явка</h3>
@@ -202,7 +213,7 @@ export default function App() {
               </section>
               <section>
                 <h3>Уникальные люди и повторная активность</h3>
-                <p>Повторяющиеся ФИО не удаляются из регистраций и явки. Оценка {formatNumber(data.meta.combinedUniquePeople)} уникальных участников объединяет источники по нормализованному ФИО и может содержать ошибки из-за разных записей и тёзок. Повторно активными считаются {data.activity.repeatPeople} человек: {data.activity.mainRepeatPeople} с 2+ событиями основной таблицы и ещё {data.activity.waveAddedRepeatPeople}, найденные среди регистраций «Волны».</p>
+                <p>Для встречи бегового клуба повторяющиеся записи объединены, зачёркнутая тестовая строка исключена. Оценка {formatNumber(data.meta.combinedUniquePeople)} уникальных участников объединяет источники по нормализованному ФИО и может содержать ошибки из-за вариантов написания и тёзок. Повторная активность рассчитана для аудитории основной таблицы с учётом совпадений с «Волной».</p>
               </section>
               <section>
                 <h3>Семьи и пересечение аудиторий</h3>

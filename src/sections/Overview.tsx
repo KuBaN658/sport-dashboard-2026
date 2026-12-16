@@ -19,13 +19,15 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
         label: eventLabel(event.event),
         value: event.registrations,
         detail: formatPercent(event.share),
-        color: event.source === 'Таблица посещаемости' ? colors.green : colors.blue,
+        color: event.source === 'Таблица посещаемости' ? colors.green
+          : event.event === data.runningMeeting.event ? colors.orange : colors.blue,
       }))
   }, [scope])
 
   const shareData = [
     { name: 'Вышка на одной волне', value: data.meta.waveRegistrations, fill: colors.green },
     { name: '15 событий основной таблицы', value: data.meta.mainRegistrations, fill: colors.blue },
+    { name: data.runningMeeting.event, value: data.meta.runningMeetingRegistrations, fill: colors.orange },
   ]
 
   return (
@@ -34,7 +36,7 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
         <MetricCard
           label="Всего регистраций"
           value={formatNumber(data.meta.totalRegistrations)}
-          detail={`${formatNumber(data.meta.mainRegistrations)} в основной таблице · ${formatNumber(data.meta.waveRegistrations)} на «Волну»`}
+          detail={`В том числе ${data.meta.runningMeetingRegistrations} на встречу бегового клуба`}
           icon={UserRoundCheck}
         />
         <MetricCard
@@ -53,7 +55,7 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
         <MetricCard
           label="Мероприятия"
           value={String(data.meta.events)}
-          detail="15 событий + актуальная таблица «Волны»"
+          detail="15 событий основной таблицы, «Волна» и встреча бегового клуба"
           icon={CalendarDays}
           accent="green"
         />
@@ -78,7 +80,7 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
               onChange={setScope}
               options={[
                 { value: 'all', label: 'Все' },
-                { value: 'main', label: 'Без «Волны»' },
+                { value: 'main', label: 'Основная таблица' },
               ]}
             />
           }
@@ -87,7 +89,7 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
           <TextLinkButton onClick={() => onNavigate('events')}>Все мероприятия и роли</TextLinkButton>
         </Panel>
 
-        <Panel title="Структура регистраций" subtitle="Два актуальных источника · без вычета повторных ФИО" className="share-panel">
+        <Panel title="Структура регистраций" subtitle="Распределение по источникам" className="share-panel">
           <div className="donut-wrap">
             <ResponsiveContainer width="100%" height={230}>
               <PieChart>
@@ -126,7 +128,9 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
       </div>
 
       <Insight label="Важно" tone="neutral">
-        Для 15 событий основной таблицы доступны только <strong>регистрации</strong>. На «Волну» пришли <strong>{data.wave.attendance.attended} из {data.meta.waveRegistrations} ({formatPercent(data.wave.attendance.attendanceRate)})</strong>; остальные зарегистрировались, но не пришли.
+        На «Волну» пришли <strong>{data.wave.attendance.attended} из {data.meta.waveRegistrations} ({formatPercent(data.wave.attendance.attendanceRate)})</strong>.
+        На встречу бегового клуба пришли <strong>{data.runningMeeting.attendance.attended} человек</strong>, в том числе <strong>{data.runningMeeting.attendance.walkIns} без регистрации</strong>.
+        <TextLinkButton onClick={() => onNavigate('running-meeting')}>Подробнее о встрече</TextLinkButton>
       </Insight>
     </div>
   )

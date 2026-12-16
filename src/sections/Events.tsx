@@ -18,6 +18,7 @@ export function Events() {
       const matchesSource = source === 'all'
         || (source === 'main' && event.source === 'Основная таблица')
         || (source === 'wave' && event.source === 'Таблица посещаемости')
+        || (source === 'running-meeting' && event.event === data.runningMeeting.event)
       return matchesQuery && matchesSource
     })
     return filtered.sort((a, b) => {
@@ -31,17 +32,19 @@ export function Events() {
   const selectedRole = data.rolesByEvent.find((role) => role.event === selected.event)
   const selectedMissing = data.quality.missingEmailByEvent.find((row) => row.event === selected.event)
   const isWave = selected.source === 'Таблица посещаемости'
-  const composition = isWave
-    ? data.wave.statuses.map((row) => ({
+  const meeting = selected.event === data.runningMeeting.event ? data.runningMeeting : undefined
+  const compositionTotal = meeting?.attendance.attended ?? selected.registrations
+  const composition = selectedRole
+    ? [
+        { label: 'Студент или выпускник', value: selectedRole.studentsAlumni, color: colors.blue },
+        { label: 'Сотрудник', value: selectedRole.staff, color: colors.orange },
+        { label: 'Неизвестно', value: selectedRole.unknown, color: colors.grey },
+      ]
+    : (meeting?.statuses ?? data.wave.statuses).map((row) => ({
         label: row.status,
-        value: row.registered,
+        value: meeting ? row.attended : row.registered,
         color: statusColors[row.status],
       }))
-    : [
-        { label: 'Студент или выпускник', value: selectedRole?.studentsAlumni ?? 0, color: colors.blue },
-        { label: 'Сотрудник', value: selectedRole?.staff ?? 0, color: colors.orange },
-        { label: 'Неизвестно', value: selectedRole?.unknown ?? 0, color: colors.grey },
-      ]
 
   const resetFilters = () => {
     setQuery('')
@@ -59,11 +62,15 @@ export function Events() {
             <SegmentControl
               label="Фильтр источника"
               value={source}
-              onChange={setSource}
+              onChange={(value) => {
+                setSource(value)
+                if (value === 'running-meeting') setSelectedName(data.runningMeeting.event)
+              }}
               options={[
                 { value: 'all', label: 'Все' },
                 { value: 'main', label: 'Основная таблица' },
                 { value: 'wave', label: 'Волна' },
+                { value: 'running-meeting', label: 'Встреча бегового клуба' },
               ]}
             />
           }
@@ -130,9 +137,9 @@ export function Events() {
           )}
         </Panel>
 
-        <Panel title="Состав участников" subtitle="Выбранное мероприятие" className="event-detail-panel">
+        <Panel title={meeting ? 'Состав пришедших' : 'Состав участников'} subtitle="Выбранное мероприятие" className="event-detail-panel">
           <div className="selected-event-heading">
-            <span>{isWave ? 'Таблица посещаемости' : 'Основная таблица'}</span>
+            <span>{selected.source}</span>
             <h3>{eventLabel(selected.event)}</h3>
             <div>
               <strong>{formatNumber(selected.registrations)}</strong>
@@ -144,7 +151,7 @@ export function Events() {
             {composition.map((item) => (
               <span
                 key={item.label}
-                style={{ width: `${item.value / selected.registrations * 100}%`, backgroundColor: item.color }}
+                style={{ width: `${item.value / compositionTotal * 100}%`, backgroundColor: item.color }}
                 title={`${item.label}: ${item.value}`}
               />
             ))}
@@ -155,7 +162,7 @@ export function Events() {
                 <i style={{ backgroundColor: item.color }} />
                 <span>{item.label}</span>
                 <strong>{formatNumber(item.value)}</strong>
-                <small>{formatPercent(item.value / selected.registrations)}</small>
+                <small>{formatPercent(item.value / compositionTotal)}</small>
               </div>
             ))}
           </div>
@@ -170,6 +177,16 @@ export function Events() {
             </div>
           )}
 
+          {meeting && (
+            <div className="quality-note">
+              <UsersRound size={19} aria-hidden="true" />
+              <div>
+                <strong>Пришли всего {meeting.attendance.attended}</strong>
+                <span>{meeting.attendance.registeredAttended} по регистрации и {meeting.attendance.walkIns} без неё</span>
+              </div>
+            </div>
+          )}
+
           {!isWave && selectedMissing && (
             <div className={selectedMissing.share > 0.5 ? 'quality-note warning' : 'quality-note'}>
               <MailWarning size={19} aria-hidden="true" />
@@ -180,7 +197,7 @@ export function Events() {
             </div>
           )}
 
-          <Insight label="Как читать" tone={selected.event === 'Московский марафон' || selected.event === 'Плавательный фестиваль' ? 'orange' : 'blue'}>
+          {!meeting && <Insight label="Как читать" tone={selected.event === 'Московский марафон' || selected.event === 'Плавательный фестиваль' ? 'orange' : 'blue'}>
             {isWave ? (
               <>Статусы участники выбрали сами. Событие объединяет студентов, сотрудников, выпускников и внешних гостей.</>
             ) : selected.event === 'Настольный теннис' ? (
@@ -192,7 +209,7 @@ export function Events() {
             ) : selectedRole ? (
               <>Роль определена у <strong>{formatPercent(1 - selectedRole.unknown / selectedRole.total)}</strong> участников. В основной таблице роли выводятся по домену почты.</>
             ) : null}
-          </Insight>
+          </Insight>}
         </Panel>
       </div>
 

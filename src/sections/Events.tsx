@@ -137,7 +137,7 @@ export function Events() {
           )}
         </Panel>
 
-        <Panel title={meeting ? 'Состав пришедших' : 'Состав участников'} subtitle="Выбранное мероприятие" className="event-detail-panel">
+        <Panel title={meeting ? 'Роли пришедших' : 'Состав участников'} subtitle={meeting ? 'У одного человека может быть несколько ролей' : 'Выбранное мероприятие'} className="event-detail-panel">
           <div className="selected-event-heading">
             <span>{selected.source}</span>
             <h3>{eventLabel(selected.event)}</h3>
@@ -147,7 +147,7 @@ export function Events() {
             </div>
           </div>
 
-          <div className="composition-bar" aria-label="Структура участников">
+          {!meeting && <div className="composition-bar" aria-label="Структура участников">
             {composition.map((item) => (
               <span
                 key={item.label}
@@ -155,7 +155,7 @@ export function Events() {
                 title={`${item.label}: ${item.value}`}
               />
             ))}
-          </div>
+          </div>}
           <div className="composition-legend">
             {composition.map((item) => (
               <div key={item.label}>

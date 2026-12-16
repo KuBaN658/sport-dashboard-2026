@@ -40,7 +40,7 @@ export function RunningMeeting() {
             { label: 'Не пришли', value: attendance.notAttended, detail: shareOfRegistered(attendance.notAttended), color: colors.grey },
           ]} />
         </Panel>
-        <Panel title="Кто пришёл" subtitle={`Доли от ${attendance.attended} посетителей`}>
+        <Panel title="Кто пришёл" subtitle={`Доли от ${attendance.attended} посетителей. У одного человека может быть несколько ролей.`}>
           <BarList max={attendance.attended} items={statuses.map((row) => ({
             label: row.status,
             value: row.attended,
@@ -52,8 +52,8 @@ export function RunningMeeting() {
 
       <Insight label="Как считали" tone="neutral">
         Явка по регистрации отмечена плюсами в печатном списке. Рукописные записи учтены как визиты без регистрации.
-        Для совмещённых статусов сотрудник имеет приоритет перед студентом, а студент перед выпускником.
-        В категорию «Другие» вошли друг Вышки и два участника из союза любителей бега.
+        Каждый посетитель учтён во всех указанных ролях, поэтому сумма долей может превышать 100%.
+        Категория «Другие» включает статусы «Друг Вышки» и «Союз любителей бега».
       </Insight>
     </div>
   )

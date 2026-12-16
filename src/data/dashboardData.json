@@ -370,14 +370,14 @@
     "statuses": [
       {
         "status": "Студент",
-        "registered": 17,
-        "attended": 15,
+        "registered": 18,
+        "attended": 16,
         "walkIns": 5
       },
       {
         "status": "Выпускник",
-        "registered": 7,
-        "attended": 4,
+        "registered": 10,
+        "attended": 7,
         "walkIns": 0
       },
       {
@@ -394,8 +394,8 @@
       },
       {
         "status": "Другие",
-        "registered": 1,
-        "attended": 3,
+        "registered": 2,
+        "attended": 4,
         "walkIns": 2
       }
     ]

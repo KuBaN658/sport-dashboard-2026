@@ -28,14 +28,14 @@ export function Retention() {
         <MetricCard
           label="Одно событие основной таблицы"
           value={formatNumber(data.activity.distribution[0].people)}
-          detail={`${formatPercent(data.activity.distribution[0].share)} активной аудитории · без учёта «Волны»`}
+          detail={`${formatPercent(data.activity.distribution[0].share)} активной аудитории · основная таблица`}
           icon={UsersRound}
           accent="navy"
         />
         <MetricCard
           label="Повторно активные"
           value={formatNumber(data.activity.repeatPeople)}
-          detail={`${formatPercent(data.activity.repeatShare)} участников · с учётом совпадений «Волны» по ФИО`}
+          detail={`${formatPercent(data.activity.repeatShare)} участников · с учётом совпадений по ФИО во всех списках`}
           icon={Repeat2}
         />
         <MetricCard
@@ -48,7 +48,7 @@ export function Retention() {
       </div>
 
       <div className="two-column-grid retention-charts">
-        <Panel title="Сколько событий выбирает один человек" subtitle={`Основная таблица без «Волны» · ${data.meta.mainParticipants} человека`}>
+        <Panel title="Сколько событий выбирает один человек" subtitle={`Основная таблица · ${data.meta.mainParticipants} человека`}>
           <div className="chart-container" aria-label="Распределение участников по числу мероприятий">
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={activityData} margin={{ top: 18, right: 8, left: -20, bottom: 0 }} accessibilityLayer>
@@ -67,7 +67,7 @@ export function Retention() {
           <p className="axis-caption">Количество мероприятий на человека</p>
         </Panel>
 
-        <Panel title="Повторная активность по ролям" subtitle="2+ события основной таблицы или основная таблица + «Волна»">
+        <Panel title="Повторная активность по ролям" subtitle="Участники основной таблицы с регистрацией или визитом ещё на одно событие">
           <BarList items={roleBars} max={45} valueSuffix="%" />
           <Insight label="Различие аудиторий" tone="orange">
             Сотрудники возвращаются чаще: <strong>{formatPercent(staffRepeat)}</strong> против <strong>{formatPercent(studentRepeat)}</strong> у студентов и выпускников. Сценарии удержания стоит проектировать отдельно.

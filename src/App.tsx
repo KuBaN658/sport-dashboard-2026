@@ -8,6 +8,7 @@ import {
   Download,
   FileQuestion,
   Footprints,
+  Flower2,
   LayoutDashboard,
   Repeat2,
   Waves,
@@ -17,9 +18,9 @@ import { Overview } from '@/sections/Overview'
 import { Events } from '@/sections/Events'
 import { Retention } from '@/sections/Retention'
 import { Wave } from '@/sections/Wave'
-import { RunningMeeting } from '@/sections/RunningMeeting'
+import { AttendanceReport } from '@/sections/AttendanceReport'
 import { Quality } from '@/sections/Quality'
-import { data, eventLabel, formatNumber, formatPercent } from '@/lib/dashboard'
+import { attendanceEvent, data, eventLabel, formatNumber, formatPercent } from '@/lib/dashboard'
 import type { SectionId } from '@/lib/dashboard'
 
 const sections = [
@@ -28,6 +29,7 @@ const sections = [
   { id: 'retention' as SectionId, label: 'Удержание', icon: Repeat2, title: 'Повторная активность', subtitle: 'Кто возвращается и какие события образуют устойчивые связи' },
   { id: 'wave' as SectionId, label: 'Волна', icon: Waves, title: 'Вышка на одной волне', subtitle: 'Фактическая явка, конверсия по статусам и семейный формат' },
   { id: 'running-meeting' as SectionId, label: 'Встреча бегового клуба', icon: Footprints, title: data.runningMeeting.event, subtitle: `${data.runningMeeting.date} · Явка и состав участников` },
+  { id: 'yoga' as SectionId, label: 'Йога', icon: Flower2, title: data.yoga.event, subtitle: 'Регистрация, явка и состав участников занятия' },
   { id: 'quality' as SectionId, label: 'Данные', icon: Database, title: 'Качество данных', subtitle: 'Ограничения анализа актуальных исходных таблиц' },
 ]
 
@@ -68,7 +70,7 @@ export default function App() {
       ...data.events.map((event) => {
         const roles = data.rolesByEvent.find((row) => row.event === event.event)
         const isWave = event.source === 'Таблица посещаемости'
-        const meeting = event.event === data.runningMeeting.event ? data.runningMeeting : undefined
+        const meeting = attendanceEvent(event.event)
         const meetingRegistrationsByRole = (status: string) => meeting?.statuses.find((row) => row.status === status)?.registered ?? ''
         return [
           eventLabel(event.event),
@@ -81,7 +83,7 @@ export default function App() {
             : meeting ? formatPercent(meeting.attendance.registeredAttended / event.registrations) : '',
           roles?.studentsAlumni ?? '',
           roles?.staff ?? meetingRegistrationsByRole('Сотрудник'),
-          roles?.unknown ?? '',
+          roles?.unknown ?? meetingRegistrationsByRole('Неизвестно'),
           meeting?.attendance.walkIns ?? '',
           meetingRegistrationsByRole('Студент'),
           meetingRegistrationsByRole('Выпускник'),
@@ -142,7 +144,7 @@ export default function App() {
           <div className="source-stamp">
             <span>Источники</span>
             <strong>{data.meta.events} событий</strong>
-            <small>Данные о явке есть для «Волны» и встречи бегового клуба</small>
+            <small>Данные о явке есть для «Волны», встречи бегового клуба и йоги</small>
           </div>
         </div>
       </aside>
@@ -177,7 +179,8 @@ export default function App() {
           {activeSection === 'events' && <Events />}
           {activeSection === 'retention' && <Retention />}
           {activeSection === 'wave' && <Wave />}
-          {activeSection === 'running-meeting' && <RunningMeeting />}
+          {activeSection === 'running-meeting' && <AttendanceReport />}
+          {activeSection === 'yoga' && <AttendanceReport yoga />}
           {activeSection === 'quality' && <Quality />}
 
           <footer className="dashboard-footer">
@@ -201,7 +204,7 @@ export default function App() {
             <div className="methodology-content">
               <section>
                 <h3>Что мы измеряем</h3>
-                <p>Для 15 событий основной таблицы доступны регистрации. Явка известна для «Волны» и встречи бегового клуба. Для встречи число регистраций включает людей из печатного списка, а число посетителей — и отмеченные плюсом строки, и рукописные записи о визитах без регистрации.</p>
+                <p>Для 15 событий основной таблицы доступны регистрации. Явка известна для «Волны», встречи бегового клуба и йоги. Для встречи число регистраций включает людей из печатного списка, а число посетителей — и отмеченные плюсом строки, и рукописные записи о визитах без регистрации.</p>
               </section>
               <section>
                 <h3>Актуальный источник и явка</h3>
@@ -209,11 +212,11 @@ export default function App() {
               </section>
               <section>
                 <h3>Роли участников</h3>
-                <p>В основной таблице домен с hse и edu относится к категории «Студент или выпускник», домен с hse без edu — к сотрудникам. На «Волне» используется указанный статус; «Гость» объединён с внешними гостями, а пропуски и значения «Авито»/«ВК» показаны как «Не указан». На встрече бегового клуба каждый человек учтён во всех своих ролях.</p>
+                <p>В основной таблице домен с hse и edu относится к категории «Студент или выпускник», домен с hse без edu — к сотрудникам. На «Волне» используется указанный статус; «Гость» объединён с внешними гостями, а пропуски и значения «Авито»/«ВК» показаны как «Не указан». На встрече бегового клуба каждый человек учтён во всех своих ролях. Для йоги использован ответ из анкеты. Для пришедших без регистрации роль определена по почте ВШЭ. Адреса с edu отнесены к студентам, остальные адреса ВШЭ — к сотрудникам.</p>
               </section>
               <section>
                 <h3>Уникальные люди и повторная активность</h3>
-                <p>Для встречи бегового клуба повторяющиеся записи объединены, зачёркнутая тестовая строка исключена. Оценка {formatNumber(data.meta.combinedUniquePeople)} уникальных участников объединяет источники по нормализованному ФИО и может содержать ошибки из-за вариантов написания и тёзок. Повторная активность рассчитана для аудитории основной таблицы с учётом совпадений с «Волной».</p>
+                <p>Для встречи бегового клуба повторяющиеся записи объединены, зачёркнутая тестовая строка исключена. Оценка {formatNumber(data.meta.combinedUniquePeople)} уникальных участников объединяет источники по нормализованному ФИО и может содержать ошибки из-за вариантов написания и тёзок. Повторная активность рассчитана для аудитории основной таблицы с учётом совпадений с «Волной», встречей бегового клуба и йогой.</p>
               </section>
               <section>
                 <h3>Семьи и пересечение аудиторий</h3>

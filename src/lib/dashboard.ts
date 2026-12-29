@@ -2,6 +2,10 @@ import rawData from '@/data/dashboardData.json'
 
 export const data = rawData
 
+export function attendanceEvent(name: string) {
+  return [data.runningMeeting, data.yoga].find((item) => item.event === name)
+}
+
 export const colors = {
   blue: '#005BBB',
   lightBlue: '#56A0D3',
@@ -19,6 +23,7 @@ export const statusColors: Record<string, string> = {
   Выпускник: colors.lightBlue,
   Лицеист: colors.green,
   Сотрудник: colors.orange,
+  Неизвестно: colors.grey,
   Другие: colors.grey,
   'Внешний гость': colors.green,
   'Не указан': colors.grey,
@@ -49,7 +54,7 @@ export function formatPercent(value: number, digits = 1) {
   return `${(value * 100).toFixed(digits).replace('.', ',')}%`
 }
 
-export type SectionId = 'overview' | 'events' | 'retention' | 'wave' | 'running-meeting' | 'quality'
+export type SectionId = 'overview' | 'events' | 'retention' | 'wave' | 'running-meeting' | 'yoga' | 'quality'
 export type EventRow = (typeof data.events)[number]
 export type RoleRow = (typeof data.rolesByEvent)[number]
 export type BarItem = { label: string; value: number; detail?: string; color?: string }

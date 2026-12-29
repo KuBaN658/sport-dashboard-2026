@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { MailWarning, Search, UsersRound } from 'lucide-react'
 import { Insight, Panel, SegmentControl } from '@/components/DashboardUI'
-import { colors, data, eventLabel, formatNumber, formatPercent, statusColors } from '@/lib/dashboard'
+import { attendanceEvent, colors, data, eventLabel, formatNumber, formatPercent, statusColors } from '@/lib/dashboard'
 
 type SortMode = 'registrations-desc' | 'registrations-asc' | 'name'
 
@@ -18,6 +18,7 @@ export function Events() {
       const matchesSource = source === 'all'
         || (source === 'main' && event.source === 'Основная таблица')
         || (source === 'wave' && event.source === 'Таблица посещаемости')
+        || (source === 'yoga' && event.event === data.yoga.event)
         || (source === 'running-meeting' && event.event === data.runningMeeting.event)
       return matchesQuery && matchesSource
     })
@@ -32,7 +33,7 @@ export function Events() {
   const selectedRole = data.rolesByEvent.find((role) => role.event === selected.event)
   const selectedMissing = data.quality.missingEmailByEvent.find((row) => row.event === selected.event)
   const isWave = selected.source === 'Таблица посещаемости'
-  const meeting = selected.event === data.runningMeeting.event ? data.runningMeeting : undefined
+  const meeting = attendanceEvent(selected.event)
   const compositionTotal = meeting?.attendance.attended ?? selected.registrations
   const composition = selectedRole
     ? [
@@ -64,12 +65,14 @@ export function Events() {
               value={source}
               onChange={(value) => {
                 setSource(value)
+                if (value === 'yoga') setSelectedName(data.yoga.event)
                 if (value === 'running-meeting') setSelectedName(data.runningMeeting.event)
               }}
               options={[
                 { value: 'all', label: 'Все' },
                 { value: 'main', label: 'Основная таблица' },
                 { value: 'wave', label: 'Волна' },
+                { value: 'yoga', label: 'Йога' },
                 { value: 'running-meeting', label: 'Встреча бегового клуба' },
               ]}
             />
@@ -137,7 +140,7 @@ export function Events() {
           )}
         </Panel>
 
-        <Panel title={meeting ? 'Роли пришедших' : 'Состав участников'} subtitle={meeting ? 'У одного человека может быть несколько ролей' : 'Выбранное мероприятие'} className="event-detail-panel">
+        <Panel title={meeting ? 'Роли пришедших' : 'Состав участников'} subtitle={meeting === data.yoga ? 'Доли от всех посетителей занятия' : meeting ? 'У одного человека может быть несколько ролей' : 'Выбранное мероприятие'} className="event-detail-panel">
           <div className="selected-event-heading">
             <span>{selected.source}</span>
             <h3>{eventLabel(selected.event)}</h3>

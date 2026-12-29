@@ -9,114 +9,156 @@
     "waveRegistrations": 1285,
     "waveUniquePeople": 1263,
     "runningMeetingRegistrations": 53,
-    "totalRegistrations": 2110,
-    "combinedUniquePeople": 1877,
-    "events": 17
+    "totalRegistrations": 2181,
+    "combinedUniquePeople": 1944,
+    "yogaRegistrations": 71,
+    "events": 18
   },
   "events": [
     {
       "event": "Встреча с оч Великая",
       "registrations": 70,
       "source": "Основная таблица",
-      "share": 0.03317535545023697
+      "share": 0.03209536909674461
     },
     {
       "event": "Встреча с титаном",
       "registrations": 11,
       "source": "Основная таблица",
-      "share": 0.005213270142180095
+      "share": 0.0050435580009170105
     },
     {
       "event": "Закрытие горнолыжного сезона",
       "registrations": 82,
       "source": "Основная таблица",
-      "share": 0.03886255924170616
+      "share": 0.03759743237047226
     },
     {
       "event": "Марстер-класс плаванье",
       "registrations": 23,
       "source": "Основная таблица",
-      "share": 0.010900473933649289
+      "share": 0.01054562127464466
     },
     {
       "event": "Мастер-класс танцы",
       "registrations": 13,
       "source": "Основная таблица",
-      "share": 0.006161137440758294
+      "share": 0.005960568546538285
     },
     {
       "event": "Музей спорта март",
       "registrations": 70,
       "source": "Основная таблица",
-      "share": 0.03317535545023697
+      "share": 0.03209536909674461
     },
     {
       "event": "Музей спорта Сильнов",
       "registrations": 22,
       "source": "Основная таблица",
-      "share": 0.01042654028436019
+      "share": 0.010087116001834021
     },
     {
       "event": "Настольный теннис",
       "registrations": 154,
       "source": "Основная таблица",
-      "share": 0.07298578199052133
+      "share": 0.07060981201283814
     },
     {
       "event": "Пробежка, заплыв",
       "registrations": 42,
       "source": "Основная таблица",
-      "share": 0.01990521327014218
+      "share": 0.01925722145804677
     },
     {
       "event": "Рекорд России гребля-индор 50 км",
       "registrations": 41,
       "source": "Основная таблица",
-      "share": 0.01943127962085308
+      "share": 0.01879871618523613
     },
     {
       "event": "Спортивный понедельник март",
       "registrations": 22,
       "source": "Основная таблица",
-      "share": 0.01042654028436019
+      "share": 0.010087116001834021
     },
     {
       "event": "Казанский марафон",
       "registrations": 51,
       "source": "Основная таблица",
-      "share": 0.024170616113744076
+      "share": 0.023383768913342505
     },
     {
       "event": "Белые ночи",
       "registrations": 42,
       "source": "Основная таблица",
-      "share": 0.01990521327014218
+      "share": 0.01925722145804677
     },
     {
       "event": "Московский марафон",
       "registrations": 66,
       "source": "Основная таблица",
-      "share": 0.031279620853080566
+      "share": 0.030261348005502064
     },
     {
       "event": "Плавательный фестиваль",
       "registrations": 63,
       "source": "Основная таблица",
-      "share": 0.02985781990521327
+      "share": 0.02888583218707015
     },
     {
       "event": "Вышка на одной волне",
       "registrations": 1285,
       "source": "Таблица посещаемости",
-      "share": 0.6090047393364929
+      "share": 0.5891792755616689
     },
     {
       "event": "Встреча бегового клуба",
       "registrations": 53,
       "source": "Список явки",
-      "share": 0.025118483412322274
+      "share": 0.024300779458963778
+    },
+    {
+      "event": "Йога",
+      "registrations": 71,
+      "source": "Анкеты и список явки",
+      "share": 0.03255387436955525
     }
   ],
+  "yoga": {
+    "event": "Йога",
+    "attendance": {
+      "attended": 26,
+      "registeredAttended": 19,
+      "notAttended": 52,
+      "walkIns": 7
+    },
+    "statuses": [
+      {
+        "status": "Студент",
+        "registered": 62,
+        "attended": 17,
+        "walkIns": 2
+      },
+      {
+        "status": "Сотрудник",
+        "registered": 8,
+        "attended": 5,
+        "walkIns": 1
+      },
+      {
+        "status": "Выпускник",
+        "registered": 1,
+        "attended": 0,
+        "walkIns": 0
+      },
+      {
+        "status": "Неизвестно",
+        "registered": 0,
+        "attended": 4,
+        "walkIns": 4
+      }
+    ]
+  },
   "rolesByEvent": [
     {
       "event": "Встреча с оч Великая",
@@ -278,7 +320,7 @@
         "participants": 321,
         "registrations": 374,
         "averageEvents": 1.17,
-        "repeatShare": 0.11838006230529595
+        "repeatShare": 0.1308411214953271
       },
       {
         "role": "Сотрудник",
@@ -292,14 +334,14 @@
         "participants": 153,
         "registrations": 203,
         "averageEvents": 1.33,
-        "repeatShare": 0.2222222222222222
+        "repeatShare": 0.24836601307189543
       }
     ],
-    "repeatPeople": 111,
+    "repeatPeople": 119,
     "mainRepeatPeople": 92,
     "waveAddedRepeatPeople": 19,
-    "repeatShare": 0.18686868686868688,
-    "repeatRegistrationShare": 0.3743523316062176,
+    "repeatShare": 0.20033670033670034,
+    "repeatRegistrationShare": 0.38471502590673573,
     "topPairs": [
       {
         "first": "Казанский марафон",

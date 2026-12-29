@@ -20,6 +20,7 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
         value: event.registrations,
         detail: formatPercent(event.share),
         color: event.source === 'Таблица посещаемости' ? colors.green
+          : event.event === data.yoga.event ? colors.lightBlue
           : event.event === data.runningMeeting.event ? colors.orange : colors.blue,
       }))
   }, [scope])
@@ -27,6 +28,7 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
   const shareData = [
     { name: 'Вышка на одной волне', value: data.meta.waveRegistrations, fill: colors.green },
     { name: '15 событий основной таблицы', value: data.meta.mainRegistrations, fill: colors.blue },
+    { name: data.yoga.event, value: data.meta.yogaRegistrations, fill: colors.lightBlue },
     { name: data.runningMeeting.event, value: data.meta.runningMeetingRegistrations, fill: colors.orange },
   ]
 
@@ -36,7 +38,7 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
         <MetricCard
           label="Всего регистраций"
           value={formatNumber(data.meta.totalRegistrations)}
-          detail={`В том числе ${data.meta.runningMeetingRegistrations} на встречу бегового клуба`}
+          detail={`В том числе ${data.meta.runningMeetingRegistrations} на встречу бегового клуба и ${data.meta.yogaRegistrations} на йогу`}
           icon={UserRoundCheck}
         />
         <MetricCard
@@ -55,14 +57,14 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
         <MetricCard
           label="Мероприятия"
           value={String(data.meta.events)}
-          detail="15 событий основной таблицы, «Волна» и встреча бегового клуба"
+          detail="15 событий основной таблицы, «Волна», встреча бегового клуба и йога"
           icon={CalendarDays}
           accent="green"
         />
         <MetricCard
           label="Повторно активные"
           value={formatPercent(data.activity.repeatShare)}
-          detail={`${data.activity.repeatPeople} человек · ещё ${data.activity.waveAddedRepeatPeople} за счёт сопоставления с «Волной»`}
+          detail={`${data.activity.repeatPeople} человек · ещё ${data.activity.repeatPeople - data.activity.mainRepeatPeople} по совпадениям ФИО с другими списками`}
           icon={Repeat2}
           accent="orange"
         />
@@ -131,6 +133,8 @@ export function Overview({ onNavigate }: { onNavigate: (section: SectionId) => v
         На «Волну» пришли <strong>{data.wave.attendance.attended} из {data.meta.waveRegistrations} ({formatPercent(data.wave.attendance.attendanceRate)})</strong>.
         На встречу бегового клуба пришли <strong>{data.runningMeeting.attendance.attended} человек</strong>, в том числе <strong>{data.runningMeeting.attendance.walkIns} без регистрации</strong>.
         <TextLinkButton onClick={() => onNavigate('running-meeting')}>Подробнее о встрече</TextLinkButton>
+        На йогу пришли <strong>{data.yoga.attendance.attended} человек</strong>, из них {data.yoga.attendance.walkIns} без регистрации.
+        <TextLinkButton onClick={() => onNavigate('yoga')}>Подробнее о йоге</TextLinkButton>
       </Insight>
     </div>
   )
